@@ -4,7 +4,7 @@ name: production-ai-service
 services:
   api:
     build: .
-    image: production-ai-service:1.0.0
+    image: ${IMAGE:-production-ai-service:1.0.0}
     env_file:
       - path: ${ENV_FILE:-.env}
         required: true

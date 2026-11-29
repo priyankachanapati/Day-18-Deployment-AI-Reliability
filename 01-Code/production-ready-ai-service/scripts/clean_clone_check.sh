@@ -11,13 +11,13 @@ git clone --quiet --depth 1 --branch "$BRANCH" "$REPO" "$WORK/repo"
 cd "$WORK/repo/01-Code/production-ready-ai-service"
 echo "   commit $(git rev-parse --short HEAD); .env in clone: $([ -e .env ] && echo PRESENT || echo absent)"
 echo "== 2. docker compose build --no-cache (documented command, nothing reused from earlier builds)"
-export ENV_FILE HOST_PORT="$PORT"
+export ENV_FILE HOST_PORT="$PORT" IMAGE="production-ai-service:clean-clone-check"  # own tag: the running deployment is untouched
 t0=$(date +%s); docker compose -p "$PROJECT" build --no-cache --quiet; echo "   build finished in $(( $(date +%s) - t0 ))s"
 echo "== 3. docker compose up -d"
 docker compose -p "$PROJECT" up -d --quiet-pull 2>/dev/null
 for i in $(seq 1 90); do st=$(docker inspect -f '{{.State.Health.Status}}' "$PROJECT-api-1" 2>/dev/null || echo none); [ "$st" = healthy ] && break; sleep 2; done
 echo "   container health: $st (after ~$((i*2))s)"
-cleanup() { docker compose -p "$PROJECT" down --rmi local -v >/dev/null 2>&1 || true; rm -rf "$WORK"; }
+cleanup() { docker compose -p "$PROJECT" down -v >/dev/null 2>&1 || true; docker image rm "$IMAGE" >/dev/null 2>&1 || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 echo "== 4. requests against http://localhost:$PORT"
 KEY=$(python3 -c "import os;from pathlib import Path
@@ -29,5 +29,5 @@ curl -s -X POST "localhost:$PORT/ask" -H "X-API-Key: $KEY" -H 'content-type: app
   | python3 -c "import json,sys;b=json.load(sys.stdin);print('   POST /ask ->',b['status'],'|',b['provider'],b['model'],'|',b['answer'][:110])"
 echo "   POST /ask/stream -> $(curl -sN -X POST "localhost:$PORT/ask/stream" -H "X-API-Key: $KEY" -H 'content-type: application/json' -d '{"question":"How many sick days do I get?"}' | grep -c '^event: token') token events, last event: $(curl -sN -X POST "localhost:$PORT/ask/stream" -H "X-API-Key: $KEY" -H 'content-type: application/json' -d '{"question":"How many sick days do I get?"}' | grep '^event:' | tail -1)"
 echo "   missing key -> HTTP $(curl -s -o /dev/null -w '%{http_code}' -X POST "localhost:$PORT/ask" -H 'content-type: application/json' -d '{"question":"How long is probation?"}')"
-echo "== 5. docker compose down (clone and its image removed)"
+echo "== 5. on exit: docker compose down, image $IMAGE deleted, clone folder deleted"
 echo "CLEAN-CLONE CHECK PASSED"
