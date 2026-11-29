@@ -1,0 +1,85 @@
+name: Production AI service CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 01-Code/production-ready-ai-service
+
+jobs:
+  test-and-eval:
+    name: Lint, tests, reliability tests, evaluation gate (no API key)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+          enable-cache: true
+      - name: Install locked dependencies (uv sync --frozen)
+        run: uv sync --frozen --python 3.12
+      - name: Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: chroma-onnx-all-minilm-l6-v2
+      - name: Lint (ruff check + format check)
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check app tests evals
+      - name: Vendored code is byte-identical to the earlier days' commits
+        run: |
+          (cd vendor/rag && sha256sum -c ../rag-from-day17-3d857b6.sha256 --quiet)
+          (cd vendor/day17 && sha256sum -c ../day17-telemetry-3d857b6.sha256 --quiet)
+          (cd evals/data && sha256sum -c ../../vendor/day16-rag-eval-438b6df.sha256 --quiet)
+      - name: Unit + integration tests (API, auth, config, providers with mocked HTTP, observability)
+        run: uv run --frozen pytest -q tests/test_api.py tests/test_providers_config_observability.py --junitxml=results/ci/junit-unit.xml
+      - name: Reliability + streaming tests (429/500, backoff, jitter, fallback, circuit breaker, timeouts, rate limit, chaos)
+        run: uv run --frozen pytest -q tests/test_reliability.py tests/test_streaming.py --junitxml=results/ci/junit-reliability.xml
+      - name: Evaluation suite (30 RAG questions + 16 reliability/security/streaming scenarios, scripted providers)
+        if: success() || failure()
+        run: uv run --frozen python -m evals.run_evals --mode deterministic --out results/ci/evals
+      - name: Evaluation gate (thresholds; frozen live run re-scored)
+        if: success() || failure()
+        run: |
+          ARGS="--deterministic results/ci/evals"
+          if [ -f results/evals/live-run-1/frozen.sha256 ]; then ARGS="$ARGS --live results/evals/live-run-1"; fi
+          uv run --frozen python -m evals.gate $ARGS
+      - name: Upload test and evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: 01-Code/production-ready-ai-service/results/ci/
+
+  docker:
+    name: Docker image build + container smoke test
+    runs-on: ubuntu-latest
+    needs: test-and-eval
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: 01-Code/production-ready-ai-service
+          tags: production-ai-service:ci
+          load: true
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Container smoke test (health, auth, /ask, streaming, 422, 429, non-root, read-only, no secrets in logs)
+        run: bash scripts/container_smoke.sh production-ai-service:ci
+      - name: Compose file is valid
+        run: |
+          printf "SERVICE_API_KEYS=ci:%s\nLLM_PROVIDERS=mock\nAPP_ENV=ci\n" "$(python3 -c 'import secrets;print(secrets.token_urlsafe(32))')" > .env
+          docker compose config --quiet && echo "compose.yaml valid"
+          rm .env

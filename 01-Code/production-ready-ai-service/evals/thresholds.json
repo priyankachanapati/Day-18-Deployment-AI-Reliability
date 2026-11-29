@@ -1,0 +1,20 @@
+{
+  "_note": "Pre-registered on 2026-11-29 before the official live evaluation. Rationale in README.md (Evaluation thresholds). Changes after results are known must be logged with the reason.",
+  "deterministic": {
+    "rag_questions": 30,
+    "retrieval_hit_at_4_min": 0.90,
+    "citation_validity_min": 1.0,
+    "scenario_pass_rate_min": 1.0,
+    "scenarios_min": 16
+  },
+  "live": {
+    "questions": 30,
+    "answer_correctness_min": 0.80,
+    "refusal_correctness_min": 0.80,
+    "citation_validity_min": 0.90,
+    "server_errors_max": 0,
+    "p95_latency_ms_max": 15000,
+    "cost_per_request_usd_max": 0.002,
+    "frozen_results_must_rescore_identically": true
+  }
+}

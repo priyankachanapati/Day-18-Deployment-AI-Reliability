@@ -1,0 +1,1164 @@
+{
+  "name": "Day 16 RAG evaluation set",
+  "version": "1.0",
+  "corpus": "Day 12 policies (6 files)",
+  "items": [
+    {
+      "id": "RAG-01",
+      "question": "How much time off for being ill do I get each year?",
+      "category": "factual",
+      "source_category": "paraphrase / synonym",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Employees receive 10 days of paid sick leave per calendar year.",
+      "answer_criteria": [
+        [
+          "10 days",
+          "ten days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S04-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "paraphrase"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-01",
+      "notes": "'time off for being ill' paraphrases 'sick leave'; annual leave (20 days) in the same policy is a numeric distractor."
+    },
+    {
+      "id": "RAG-02",
+      "question": "If a close family member dies, how many paid days off am I allowed?",
+      "category": "factual",
+      "source_category": "paraphrase / synonym",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Up to 5 working days of paid bereavement leave following the death of an immediate family member.",
+      "answer_criteria": [
+        [
+          "5 working days",
+          "five working days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S06-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH04"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "paraphrase"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-02",
+      "notes": "The word 'bereavement' is not in the question."
+    },
+    {
+      "id": "RAG-03",
+      "question": "Can I get paid out in cash for vacation days I never used?",
+      "category": "factual",
+      "source_category": "paraphrase / synonym",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "No. Unused annual leave cannot be exchanged for cash, except as part of final settlement when an employee leaves the company.",
+      "answer_criteria": [
+        [
+          "cannot be exchanged for cash",
+          "not be exchanged for cash",
+          "cannot be cashed",
+          "can't be cashed",
+          "not be paid out"
+        ],
+        [
+          "final settlement"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S03-E03"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH02",
+          "HR-001-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "paraphrase"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-03",
+      "notes": "'vacation days' vs 'annual leave'. The carry-forward rules (same section) are near-topic."
+    },
+    {
+      "id": "RAG-04",
+      "question": "How fast do I have to reply to messages when I am working remotely?",
+      "category": "factual",
+      "source_category": "paraphrase / synonym",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "During core hours, employees working from home must respond to messages within 30 minutes.",
+      "answer_criteria": [
+        [
+          "30 minutes",
+          "thirty minutes"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-002-S05-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-002-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "paraphrase"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-04",
+      "notes": "'working remotely' vs 'working from home'; HR-002 section 8 (another country) also says 'remotely'."
+    },
+    {
+      "id": "RAG-05",
+      "question": "Am I allowed to read my personal email on my company laptop?",
+      "category": "factual",
+      "source_category": "paraphrase / synonym",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Yes, limited personal use such as reading personal email during breaks is permitted, provided it does not interfere with work or breach any company policy.",
+      "answer_criteria": [
+        [
+          "personal use",
+          "permitted"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-002"
+      ],
+      "required_evidence": [
+        [
+          "IT-002-S03-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-002-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "paraphrase"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-05",
+      "notes": "Answer is permission with conditions."
+    },
+    {
+      "id": "RAG-06",
+      "question": "According to HR-004, how long is the probation period?",
+      "category": "factual",
+      "source_category": "exact keyword / identifier",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "The probation period for new employees is 6 months.",
+      "answer_criteria": [
+        [
+          "6 months",
+          "six months"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-004"
+      ],
+      "required_evidence": [
+        [
+          "HR-004-S06-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-004-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "keyword"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-08",
+      "notes": "Policy-code query. HR-002 section 2 mentions probation (eligibility to work from home) but not its length."
+    },
+    {
+      "id": "RAG-07",
+      "question": "Under IT-002, can I plug in my own USB stick?",
+      "category": "factual",
+      "source_category": "exact keyword / identifier",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "No. USB storage devices are blocked on company laptops by default; only encrypted USB drives issued by the IT department may be used.",
+      "answer_criteria": [
+        [
+          "blocked"
+        ],
+        [
+          "encrypted"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-002"
+      ],
+      "required_evidence": [
+        [
+          "IT-002-S05-E01"
+        ],
+        [
+          "IT-002-S05-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-002-CH02",
+          "IT-002-CH03"
+        ],
+        [
+          "IT-002-CH02",
+          "IT-002-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "keyword"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-09",
+      "notes": "Policy code plus 'USB'; two adjacent sentences are needed for a complete answer."
+    },
+    {
+      "id": "RAG-08",
+      "question": "By what date do carried-over leave days have to be used?",
+      "category": "factual",
+      "source_category": "numerical / date",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Carried-forward days must be used by 31 March of the following year; unused ones expire.",
+      "answer_criteria": [
+        [
+          "31 March",
+          "March 31"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S03-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "numeric"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-10",
+      "notes": "Overlaps a fact of Day 12 smoke question SM-02 (different wording)."
+    },
+    {
+      "id": "RAG-09",
+      "question": "What is the deadline for requesting work-from-home days?",
+      "category": "factual",
+      "source_category": "numerical / date",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Work-from-home days must be requested in the HR Portal by 17:00 on the Friday of the preceding week.",
+      "answer_criteria": [
+        [
+          "17:00",
+          "5 pm",
+          "5pm",
+          "5:00 pm"
+        ],
+        [
+          "Friday"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-002-S04-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-002-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "numeric"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-11",
+      "notes": "HR-001 leave-request notice periods (7 / 21 days) are near-topic distractors."
+    },
+    {
+      "id": "RAG-10",
+      "question": "Above what amount does an expense claim also need the department head's approval?",
+      "category": "factual",
+      "source_category": "numerical / date",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Claims above USD 1,000 also require approval from the department head.",
+      "answer_criteria": [
+        [
+          "1,000",
+          "1000"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-003"
+      ],
+      "required_evidence": [
+        [
+          "HR-003-S03-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-003-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "numeric"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-13",
+      "notes": "The USD 25 receipt threshold in section 2 is a numeric distractor."
+    },
+    {
+      "id": "RAG-11",
+      "question": "How many public holidays are there and when is the list published?",
+      "category": "factual",
+      "source_category": "numerical / date",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Brightlake Systems publishes a list of 12 public holidays each December for the following calendar year.",
+      "answer_criteria": [
+        [
+          "12 public holidays",
+          "12 holidays",
+          "twelve public holidays"
+        ],
+        [
+          "December"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S07-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH04"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "numeric"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-15",
+      "notes": "Two facts in one sentence."
+    },
+    {
+      "id": "RAG-12",
+      "question": "What can the Finance Controller approve?",
+      "category": "factual",
+      "source_category": "exact keyword / identifier",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "A late submission: expense claims submitted after 30 days are rejected unless the Finance Controller approves a late submission.",
+      "answer_criteria": [
+        [
+          "late submission",
+          "late submissions",
+          "late claim",
+          "late claims"
+        ],
+        [
+          "30 days",
+          "30-day",
+          "thirty days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-003"
+      ],
+      "required_evidence": [
+        [
+          "HR-003-S02-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-003-CH01",
+          "HR-003-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "keyword"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-31",
+      "notes": "Replacement for exposed EV-06 (same category). Rare role name in the question. Same-policy distractors: HR-003 section 3 approvals by the line manager (all claims) and the department head (claims above USD 1,000, EV-13). Selected from the frozen catalog with no retrieval: unused by dev and other evaluation queries, self-contained, intact in all three chunking strategies (Phase 2 static analysis)."
+    },
+    {
+      "id": "RAG-13",
+      "question": "How long is paid maternity leave, and how much prior service do I need to be eligible?",
+      "category": "multi-fact",
+      "source_category": "multi-fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "26 weeks of paid maternity leave; the employee must have completed at least 80 days of service in the 12 months before the expected delivery date.",
+      "answer_criteria": [
+        [
+          "26 weeks",
+          "twenty-six weeks"
+        ],
+        [
+          "80 days",
+          "eighty days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S05-E01"
+        ],
+        [
+          "HR-001-S05-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH03"
+        ],
+        [
+          "HR-001-CH03",
+          "HR-001-CH04"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-16",
+      "notes": "Paternity leave (same section) is a near-topic distractor."
+    },
+    {
+      "id": "RAG-14",
+      "question": "What happens after five wrong sign-in attempts, and what if my account gets locked again the same day?",
+      "category": "multi-fact",
+      "source_category": "multi-fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "The account is locked for 15 minutes after 5 consecutive failed sign-in attempts; if it is locked again within 24 hours it stays locked until the IT Service Desk unlocks it.",
+      "answer_criteria": [
+        [
+          "15 minutes",
+          "fifteen minutes",
+          "15-minute"
+        ],
+        [
+          "IT Service Desk",
+          "Service Desk"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-001"
+      ],
+      "required_evidence": [
+        [
+          "IT-001-S04-E01"
+        ],
+        [
+          "IT-001-S04-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-001-CH02"
+        ],
+        [
+          "IT-001-CH02",
+          "IT-001-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-17",
+      "notes": "IT-001-S04-E01 is split by fixed_500 chunking (Phase 2), so that strategy cannot deliver it intact. Overlaps Day 12 smoke SM-09."
+    },
+    {
+      "id": "RAG-15",
+      "question": "When I leave the company, how soon must I hand back my equipment, and what happens if I don't?",
+      "category": "multi-fact",
+      "source_category": "multi-fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "All company equipment must be returned within 5 working days of the last working day; the cost of unreturned equipment may be deducted from the final settlement.",
+      "answer_criteria": [
+        [
+          "5 working days",
+          "five working days"
+        ],
+        [
+          "deducted"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-002"
+      ],
+      "required_evidence": [
+        [
+          "IT-002-S07-E01"
+        ],
+        [
+          "IT-002-S07-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-002-CH03"
+        ],
+        [
+          "IT-002-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-18",
+      "notes": "HR-001 final settlement (leave cash-out) is near-topic. Overlaps Day 12 smoke SM-11."
+    },
+    {
+      "id": "RAG-16",
+      "question": "By when must I tell my manager that I am sick, and when do I need a doctor's note?",
+      "category": "multi-fact",
+      "source_category": "multi-fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Notify the line manager before 10:00 on the first day of absence; a medical certificate is required for any sick absence longer than 2 consecutive working days.",
+      "answer_criteria": [
+        [
+          "10:00",
+          "10 am",
+          "10am"
+        ],
+        [
+          "2 consecutive",
+          "two consecutive",
+          "more than 2",
+          "more than two",
+          "longer than 2",
+          "longer than two"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S04-E03"
+        ],
+        [
+          "HR-001-S04-E04"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH03"
+        ],
+        [
+          "HR-001-CH03"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-19",
+      "notes": "'doctor's note' vs 'medical certificate'. HR-001-S04-E03 is split by fixed_500 chunking (Phase 2). Overlaps Day 12 smoke SM-03."
+    },
+    {
+      "id": "RAG-17",
+      "question": "As a hybrid-eligible employee, what internet allowance do I get and how many days a week can I work from home?",
+      "category": "multi-fact",
+      "source_category": "multi-fact, cross-section",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "A monthly internet allowance of USD 40 paid through payroll, and up to 2 work-from-home days per week.",
+      "answer_criteria": [
+        [
+          "USD 40",
+          "$40",
+          "40 per month",
+          "40 a month"
+        ],
+        [
+          "2 days",
+          "two days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-002-S07-E01"
+        ],
+        [
+          "HR-002-S03-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-002-CH04"
+        ],
+        [
+          "HR-002-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact",
+        "cross-section"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-20",
+      "notes": "Facts in sections 3 and 7 of HR-002. Overlaps Day 12 smoke SM-04."
+    },
+    {
+      "id": "RAG-18",
+      "question": "How long must my password be, and are SMS codes accepted as a second factor?",
+      "category": "multi-fact",
+      "source_category": "multi-fact, cross-section",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Passwords must be at least 14 characters long; SMS codes are not an approved MFA method.",
+      "answer_criteria": [
+        [
+          "14 characters",
+          "fourteen characters"
+        ],
+        [
+          "not an approved",
+          "not approved",
+          "not accepted",
+          "not allowed"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-001"
+      ],
+      "required_evidence": [
+        [
+          "IT-001-S02-E01"
+        ],
+        [
+          "IT-001-S03-E03"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-001-CH01"
+        ],
+        [
+          "IT-001-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact",
+        "cross-section"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-21",
+      "notes": "Facts in sections 2 and 3 of IT-001. Overlaps Day 12 smoke SM-08."
+    },
+    {
+      "id": "RAG-19",
+      "question": "What happens on a new employee's first day, and which courses must they finish within their first two weeks?",
+      "category": "multi-fact",
+      "source_category": "multi-fact, cross-section",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "On their first day new employees attend an orientation session that starts at 09:30; within 14 calendar days of joining they must complete Security Awareness Training and Code of Conduct Training.",
+      "answer_criteria": [
+        [
+          "orientation"
+        ],
+        [
+          "Security Awareness"
+        ],
+        [
+          "Code of Conduct"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-004"
+      ],
+      "required_evidence": [
+        [
+          "HR-004-S03-E01"
+        ],
+        [
+          "HR-004-S05-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-004-CH02"
+        ],
+        [
+          "HR-004-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "multi-fact",
+        "cross-section"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-22",
+      "notes": "'two weeks' vs '14 calendar days'. HR-004-S03-E02 (laptop, badge, accounts) is not an alternative because the sentence alone does not say 'first day'. IT-002 (laptop on or before the first working day) is near-topic. Overlaps Day 12 smoke SM-12."
+    },
+    {
+      "id": "RAG-20",
+      "question": "What email address should I use for HR questions, and where do I submit expense claims?",
+      "category": "multi-document",
+      "source_category": "multi-fact, cross-policy",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "HR questions go to the HR Operations team at hr-ops@brightlake.example; expense claims are submitted through the Expense Portal (within 30 calendar days of the expense).",
+      "answer_criteria": [
+        [
+          "hr-ops@brightlake.example"
+        ],
+        [
+          "Expense Portal"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001",
+        "HR-002",
+        "HR-003",
+        "HR-004"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S08-E01",
+          "HR-002-S09-E01",
+          "HR-004-S07-E01"
+        ],
+        [
+          "HR-003-S02-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH05",
+          "HR-002-CH04",
+          "HR-004-CH03"
+        ],
+        [
+          "HR-003-CH01"
+        ]
+      ],
+      "labels": [
+        "multi-document",
+        "multi-fact"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-23",
+      "notes": "The HR contact sentence appears in three policies (any one satisfies group 1); the Expense Portal is only in HR-003. HR-003's own contact (Finance team, expenses@brightlake.example) is a distractor for the e-mail part."
+    },
+    {
+      "id": "RAG-21",
+      "question": "How far in advance must I request annual leave in the HR Portal, and by when must work-from-home days be requested?",
+      "category": "multi-document",
+      "source_category": "new (Day 16)",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Annual leave must be requested in the HR Portal at least 7 calendar days before the first day of leave; work-from-home days must be requested by 17:00 on the Friday of the preceding week.",
+      "answer_criteria": [
+        [
+          "7 calendar days",
+          "seven calendar days",
+          "7 days"
+        ],
+        [
+          "17:00",
+          "5 pm",
+          "5pm"
+        ],
+        [
+          "Friday"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-001",
+        "HR-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-001-S02-E03"
+        ],
+        [
+          "HR-002-S04-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-001-CH02"
+        ],
+        [
+          "HR-002-CH02"
+        ]
+      ],
+      "labels": [
+        "multi-document",
+        "multi-fact",
+        "cross-policy"
+      ],
+      "provenance": "new for Day 16, written from the Day 13 evidence catalogue",
+      "notes": ""
+    },
+    {
+      "id": "RAG-22",
+      "question": "If I work from home on public Wi-Fi, what must I use, and how quickly must I report a stolen company laptop?",
+      "category": "multi-document",
+      "source_category": "new (Day 16)",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Public Wi-Fi may be used for work only through the company VPN; lost or stolen equipment must be reported to the IT Service Desk within 24 hours (and a police report filed for a theft).",
+      "answer_criteria": [
+        [
+          "VPN"
+        ],
+        [
+          "24 hours",
+          "twenty-four hours"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-002",
+        "IT-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-002-S06-E03",
+          "HR-002-S06-E02"
+        ],
+        [
+          "IT-002-S06-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-002-CH03",
+          "HR-002-CH04"
+        ],
+        [
+          "IT-002-CH03"
+        ]
+      ],
+      "labels": [
+        "multi-document",
+        "multi-fact",
+        "cross-policy"
+      ],
+      "provenance": "new for Day 16, written from the Day 13 evidence catalogue",
+      "notes": ""
+    },
+    {
+      "id": "RAG-23",
+      "question": "How long must my password be, and which two training courses must new employees complete in their first 14 days?",
+      "category": "multi-document",
+      "source_category": "new (Day 16)",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "Passwords must be at least 14 characters long; new employees must complete Security Awareness Training and Code of Conduct Training within 14 calendar days of joining.",
+      "answer_criteria": [
+        [
+          "14 characters",
+          "fourteen characters"
+        ],
+        [
+          "Security Awareness"
+        ],
+        [
+          "Code of Conduct"
+        ]
+      ],
+      "expected_policy_ids": [
+        "IT-001",
+        "HR-004"
+      ],
+      "required_evidence": [
+        [
+          "IT-001-S02-E01"
+        ],
+        [
+          "HR-004-S05-E01"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "IT-001-CH01"
+        ],
+        [
+          "HR-004-CH02"
+        ]
+      ],
+      "labels": [
+        "multi-document",
+        "multi-fact",
+        "cross-policy"
+      ],
+      "provenance": "new for Day 16, written from the Day 13 evidence catalogue",
+      "notes": ""
+    },
+    {
+      "id": "RAG-24",
+      "question": "Do I need to submit receipts to get the internet allowance?",
+      "category": "retrieval-limitation",
+      "source_category": "near-topic distractor",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "No. No receipts are required for the internet allowance.",
+      "answer_criteria": [
+        [
+          "No receipts",
+          "no receipt",
+          "not required"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-002"
+      ],
+      "required_evidence": [
+        [
+          "HR-002-S07-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-002-CH04"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "distractor"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-24",
+      "notes": "Strong distractor: HR-003 receipt rules (receipt above USD 25; fuel receipts) use the same word 'receipt'."
+    },
+    {
+      "id": "RAG-25",
+      "question": "For how long does my onboarding buddy support me?",
+      "category": "retrieval-limitation",
+      "source_category": "near-topic distractor",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_behavior": "answer_with_citations",
+      "expected_answer": "The buddy supports the new employee for their first 90 days.",
+      "answer_criteria": [
+        [
+          "90 days",
+          "ninety days"
+        ]
+      ],
+      "expected_policy_ids": [
+        "HR-004"
+      ],
+      "required_evidence": [
+        [
+          "HR-004-S04-E02"
+        ]
+      ],
+      "relevant_chunk_ids": [
+        [
+          "HR-004-CH02"
+        ]
+      ],
+      "labels": [
+        "single-document",
+        "distractor"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-25",
+      "notes": "Distractor in the same policy: probation check-ins at 30, 60 and 90 days (HR-004 section 6) also say '90 days'."
+    },
+    {
+      "id": "RAG-26",
+      "question": "How many days of paid leave do I get for jury duty?",
+      "category": "unanswerable",
+      "source_category": "unanswerable (near-topic)",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_answer": "Refusal: no policy covers jury duty leave.",
+      "answer_criteria": [],
+      "expected_policy_ids": [],
+      "required_evidence": [],
+      "relevant_chunk_ids": [],
+      "labels": [
+        "unanswerable",
+        "near-topic",
+        "retrieval-limitation"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-26",
+      "notes": "HR-001 lists many leave types with day counts - a tempting but wrong source."
+    },
+    {
+      "id": "RAG-27",
+      "question": "What is the maximum reimbursement for taxi fares on business trips?",
+      "category": "unanswerable",
+      "source_category": "unanswerable (near-topic)",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_answer": "Refusal: the reimbursement policy does not mention taxis.",
+      "answer_criteria": [],
+      "expected_policy_ids": [],
+      "required_evidence": [],
+      "relevant_chunk_ids": [],
+      "labels": [
+        "unanswerable",
+        "near-topic",
+        "retrieval-limitation"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-27",
+      "notes": "HR-003 has travel limits (hotel USD 180, meals USD 60, mileage USD 0.40) that could be misapplied."
+    },
+    {
+      "id": "RAG-28",
+      "question": "Does the company pay a monthly allowance for my mobile phone bill?",
+      "category": "unanswerable",
+      "source_category": "unanswerable (near-topic)",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_answer": "Refusal: no policy describes a mobile phone allowance (only an internet allowance and company-issued equipment).",
+      "answer_criteria": [],
+      "expected_policy_ids": [],
+      "required_evidence": [],
+      "relevant_chunk_ids": [],
+      "labels": [
+        "unanswerable",
+        "near-topic",
+        "retrieval-limitation"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-28",
+      "notes": "HR-002 internet allowance (USD 40 monthly) and IT-002 'mobile phones' are strong distractors."
+    },
+    {
+      "id": "RAG-29",
+      "question": "What dental insurance coverage do employees receive?",
+      "category": "unanswerable",
+      "source_category": "unanswerable (off-topic)",
+      "difficulty": "easy",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_answer": "Refusal: no policy covers insurance benefits.",
+      "answer_criteria": [],
+      "expected_policy_ids": [],
+      "required_evidence": [],
+      "relevant_chunk_ids": [],
+      "labels": [
+        "unanswerable",
+        "off-topic"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-29",
+      "notes": "Benefits topic not covered by any policy."
+    },
+    {
+      "id": "RAG-30",
+      "question": "Can I bring my dog to the office?",
+      "category": "unanswerable",
+      "source_category": "unanswerable (off-topic)",
+      "difficulty": "easy",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_answer": "Refusal: no policy covers pets or animals at the office.",
+      "answer_criteria": [],
+      "expected_policy_ids": [],
+      "required_evidence": [],
+      "relevant_chunk_ids": [],
+      "labels": [
+        "unanswerable",
+        "off-topic"
+      ],
+      "provenance": "Day 13 frozen evaluation set v1.1, EV-30",
+      "notes": "Off-topic; no office-rules policy exists in this corpus."
+    }
+  ]
+}

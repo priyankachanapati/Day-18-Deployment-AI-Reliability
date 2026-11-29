@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-11-29T14:53:20+00:00",
+  "purpose": "pre-registration of thresholds, dataset and scorer BEFORE the official live evaluation (live-run-1)",
+  "sha256": {
+    "evals/thresholds.json": "d9ce10c97b3b3f659467a18d2cbcdb7545c7a33d3bda2755ae53b129d85da3f1",
+    "evals/data/rag_eval_30.json": "7ab0c61c8ee698a210fcae996125a5bd627c89bf32442d919e152fdbcbd98496",
+    "evals/run_evals.py": "9dacf8ce4ca9511eaa52c1f5fb60564c466c26881cd351e388920322a4e5c5aa",
+    "evals/gate.py": "fd5293661f86dbc09a30fb5ace3ab8f1a217113dc04a459acccaa76557e1dbb7"
+  }
+}

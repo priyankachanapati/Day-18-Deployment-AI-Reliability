@@ -1,0 +1,31 @@
+# docker compose up -d --build     (reads ./.env; or ENV_FILE=/path/to/.env docker compose up -d --build)
+name: production-ai-service
+
+services:
+  api:
+    build: .
+    image: production-ai-service:1.0.0
+    env_file:
+      - path: ${ENV_FILE:-.env}
+        required: true
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"]
+      interval: 15s
+      timeout: 3s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped
+    # hardening: read-only root filesystem (the knowledge-base index is built in /tmp at start), no privileges
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+    # lets the container reach a Phoenix trace collector on the host (OTLP_ENDPOINT=host.docker.internal:4317)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # No volumes: the service is stateless (index rebuilt from the bundled policies at start-up).

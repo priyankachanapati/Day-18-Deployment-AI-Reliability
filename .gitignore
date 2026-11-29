@@ -1,0 +1,11 @@
+.DS_Store
+**/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.pyc
+# CI outputs are regenerated on every run
+01-Code/production-ready-ai-service/results/ci/
