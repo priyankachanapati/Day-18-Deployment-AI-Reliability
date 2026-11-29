@@ -169,3 +169,4 @@ extend-immutable-calls = ["fastapi.Depends"]  # FastAPI's dependency-injection i
 
 [tool.ruff.lint.per-file-ignores]
 "evals/run_evals.py" = ["E501"]  # progress / report f-strings
+"scripts/*.py" = ["E501"]  # demo / evidence output formatting

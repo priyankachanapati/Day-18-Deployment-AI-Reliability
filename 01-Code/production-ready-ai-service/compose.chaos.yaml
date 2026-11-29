@@ -1,0 +1,10 @@
+# Reliability drill override (NOT for production traffic): injects provider failures to exercise retries, fallback,
+# the circuit breaker and graceful degradation against the real providers.
+#   CHAOS=groq:503 docker compose -f compose.yaml -f compose.chaos.yaml up -d      # primary down -> Gemini fallback
+#   CHAOS=groq:503,gemini:503 docker compose -f compose.yaml -f compose.chaos.yaml up -d   # both down -> graceful 503
+#   docker compose up -d                                                           # back to normal
+services:
+  api:
+    environment:
+      APP_ENV: staging                       # fault injection is ignored when APP_ENV=production
+      CHAOS_FAIL_PROVIDERS: ${CHAOS:-groq:503}
