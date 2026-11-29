@@ -10,9 +10,11 @@ read_key() {  # $1 = variable name, $2 = expected prefix, $3 = expected length
     read -rs -p "Paste $1 (input hidden, Enter to skip): " v; echo
     [ -z "$v" ] && { echo "  $1 skipped"; REPLY=""; return; }
     v="$(printf '%s' "$v" | tr -d '[:space:]')"
-    if [ "${#v}" -eq $(( $3 * 2 )) ] && [ "${v:0:$3}" = "${v:$3}" ]; then v="${v:0:$3}"; echo "  (the key was pasted twice - kept one copy)"; fi
-    if [ "${v:0:${#2}}" != "$2" ]; then echo "  that does not look like a $1 (expected it to start with $2) - try again"; continue; fi
-    [ "${#v}" -ne "$3" ] && echo "  note: length ${#v}, usually $3 - check the key if calls fail"
+    half=$(( ${#v} / 2 ))
+    if [ $(( ${#v} % 2 )) -eq 0 ] && [ "$half" -ge 20 ] && [ "${v:0:$half}" = "${v:$half}" ]; then v="${v:0:$half}"; echo "  (the key was pasted twice - kept one copy)"; fi
+    # Format hints only (providers change key formats); the real check is a test call after setup.
+    [ "${v:0:${#2}}" != "$2" ] && echo "  note: $1 does not start with $2 - accepted; it will be verified with a test call"
+    [ "${#v}" -ne "$3" ] && echo "  note: length ${#v} (often $3) - accepted; it will be verified with a test call"
     REPLY="$v"; return
   done
 }
