@@ -914,3 +914,6 @@ Colima as Docker runtime; new private repository; fallback provider Google Gemin
 > - Pending my action.
 > - Blocked.
 >
+
+## 6. Deliverable links
+Google Doc: https://docs.google.com/document/d/15PfATln9oGggM40NijJ_loeWblp9nu-dpUDEvQc3Qns/edit
