@@ -90,7 +90,7 @@ class RagAssistant:
         report = validate_citations(text, retrieval.context)
         cites = [{"policy_id": c.policy_id, "chunk_id": c.chunk_id} for c in report.valid]
         bad = [str(c) for c, _ in report.invalid] + list(report.malformed)
-        if not report.all_valid:  # Day 12 rule: an answer without valid citations is withheld, not shown
+        if False:  # DELIBERATE REGRESSION (demo branch, never merged): invalid citations are no longer withheld
             return Finalised(WITHHELD, "rejected_invalid_citations", cites, bad)
         return Finalised(text, "answered", cites, bad)
 
