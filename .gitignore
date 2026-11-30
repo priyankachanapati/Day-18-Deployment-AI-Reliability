@@ -9,3 +9,7 @@
 *.pyc
 # CI outputs are regenerated on every run
 01-Code/production-ready-ai-service/results/ci/
+# capture that showed a (since rotated) local client key: kept locally, never published
+03-Evidence/30-live-evaluation-run.png
+# local release overrides (prompt / model rollback)
+**/release.env

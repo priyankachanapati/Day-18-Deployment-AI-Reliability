@@ -309,3 +309,40 @@ def test_chaos_fault_injection_env_makes_a_provider_fail(monkeypatch):
         asyncio.run(MockProvider("groq", chaos=chaos).complete([{"role": "user", "content": "x"}]))
     assert ei.value.status == 500 and ei.value.kind == "server_error"
     assert ChaosConfig("gemini:429").fail == {"gemini": 429}
+
+
+# ------------------------------------------------------------------------------------------- regressions (1.0.1)
+async def test_cancelled_half_open_trial_does_not_block_the_provider_forever():
+    """1.0.0 bug: a trial cancelled by the request timeout kept its slot, so the breaker stayed HALF_OPEN and refused
+    every later call."""
+    clock = FakeClock()
+    b = CircuitBreaker("groq", failure_threshold=1, recovery_timeout_s=30, half_open_max_calls=1, clock=clock)
+    b.record_failure(ProviderError("groq", "server_error", "x", 500))
+    clock.t += 31
+
+    async def hangs():
+        await asyncio.sleep(60)
+
+    with pytest.raises(TimeoutError):
+        await asyncio.wait_for(call_with_retry(hangs, RetryPolicy(1), b), 0.02)
+    assert b.state == OPEN  # the unfinished trial counts as not recovered ...
+    clock.t += 31
+
+    async def ok():
+        return "ok"
+
+    assert await call_with_retry(ok, RetryPolicy(1), b) == "ok" and b.state == CLOSED  # ... and recovery still works
+
+
+async def test_no_backoff_wait_after_the_breaker_opened():
+    clock, waits, calls = FakeClock(), [], 0
+    b = CircuitBreaker("groq", failure_threshold=2, recovery_timeout_s=30, half_open_max_calls=1, clock=clock)
+
+    async def failing():
+        nonlocal calls
+        calls += 1
+        raise ProviderError("groq", "server_error", "x", 503)
+
+    with pytest.raises(ProviderError):
+        await call_with_retry(failing, RetryPolicy(5), b, on_retry=lambda a, e, w: waits.append(w), sleep=FakeSleep(clock))
+    assert calls == 2 and len(waits) == 1 and b.state == OPEN  # opened on call 2: no further wait, no further call

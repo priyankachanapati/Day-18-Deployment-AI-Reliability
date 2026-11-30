@@ -93,6 +93,16 @@ class CircuitBreaker:
                 self._half_open_in_flight = 0
             self._set(CLOSED)
 
+    def record_aborted(self) -> None:
+        """The call ended without a verdict (cancelled by the request timeout, empty stream). A HALF_OPEN trial that
+        never finished must not keep its slot - the breaker would stay HALF_OPEN and refuse every later call - so it
+        goes back to OPEN and tries again after the recovery timeout. In CLOSED state nothing is counted."""
+        with self._lock:
+            if self._state == HALF_OPEN:
+                self._opened_at = self._clock()
+                self._half_open_in_flight = 0
+                self._set(OPEN)
+
     def record_failure(self, error: ProviderError) -> None:
         if error.kind not in BREAKER_COUNTED:  # e.g. bad_request is the caller's fault, not provider health
             with self._lock:
@@ -146,6 +156,10 @@ async def call_with_retry(
             if breaker:
                 breaker.record_failure(exc)
             raise
+        except BaseException:  # cancellation (request timeout), StopAsyncIteration (empty stream), unexpected errors
+            if breaker:
+                breaker.record_aborted()
+            raise
         if breaker:
             breaker.record_success()
         return result
@@ -160,7 +174,10 @@ async def call_with_retry(
     retrying = AsyncRetrying(
         stop=stop_after_attempt(policy.max_attempts),
         wait=wait,
-        retry=retry_if_exception(lambda e: isinstance(e, ProviderError) and e.retryable),
+        # no point waiting and retrying once this failure has opened the breaker: fall back immediately
+        retry=retry_if_exception(
+            lambda e: isinstance(e, ProviderError) and e.retryable and not (breaker and breaker.state == OPEN)
+        ),
         before_sleep=before_sleep,
         sleep=sleep,
         reraise=True,

@@ -3,7 +3,7 @@
 Logs     one JSON object per line on stdout (container-friendly): timestamp, level, logger, message/event, request_id
          (from a contextvar set by the middleware) and event fields (endpoint, status, duration, provider, model,
          tokens, cost, retries, fallbacks, breaker state, error category ...). A redaction filter masks anything that
-         looks like a key (gsk_..., AIza..., sk-..., Bearer ..., X-API-Key values) as a last line of defence; the
+         looks like a key (gsk_..., AIza..., AQ...., sk-..., Bearer ..., X-API-Key values) as a last line of defence; the
          code never passes keys, prompts or answers to the logger in the first place (questions are logged only as
          their length).
 Metrics  in-process counters and a latency histogram, exposed in Prometheus text format at GET /metrics.
@@ -26,7 +26,7 @@ from collections import defaultdict
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 
 SECRET_PATTERNS = [
-    re.compile(r"(gsk_|AIza|sk-)[A-Za-z0-9_\-]{8,}"),
+    re.compile(r"(gsk_|AIza|AQ\.|sk-)[A-Za-z0-9_\-]{8,}"),
     re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._\-]{8,}"),
     re.compile(r"(?i)(x-api-key[\"']?\s*[:=]\s*[\"']?)[^\s\"',]{8,}"),
 ]

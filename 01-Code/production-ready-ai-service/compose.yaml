@@ -4,10 +4,13 @@ name: production-ai-service
 services:
   api:
     build: .
-    image: ${IMAGE:-production-ai-service:1.0.0}
+    image: ${IMAGE:-production-ai-service:1.0.1}
     env_file:
       - path: ${ENV_FILE:-.env}
         required: true
+      # optional non-secret overrides for model / prompt changes and rollback (later file wins; RUNBOOK.md section 5)
+      - path: ${RELEASE_ENV:-release.env}
+        required: false
     ports:
       - "${HOST_PORT:-8000}:8000"
     healthcheck:

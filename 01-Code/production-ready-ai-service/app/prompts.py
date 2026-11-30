@@ -10,7 +10,12 @@ import hashlib
 
 from src.generation import REFUSAL_MESSAGE, SYSTEM_PROMPT
 
-PROMPTS: dict[str, str] = {"policy-qa-v1": SYSTEM_PROMPT}
+# Candidate for a future release: NOT evaluated and NOT the default. It exists so that switching to another prompt version
+# and rolling back to policy-qa-v1 can be exercised for real (RUNBOOK.md, rollback). Promote it only after a live
+# evaluation run passes the thresholds in evals/thresholds.json.
+CANDIDATE_V2 = SYSTEM_PROMPT + "\nSTYLE\nState the direct answer in the first sentence, then any conditions."
+
+PROMPTS: dict[str, str] = {"policy-qa-v1": SYSTEM_PROMPT, "policy-qa-v2-candidate": CANDIDATE_V2}
 
 
 def prompt_hash(version: str) -> str:

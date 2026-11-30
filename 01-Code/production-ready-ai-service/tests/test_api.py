@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.config import APP_VERSION
 from tests.conftest import KEY, Q, ScriptedProvider, auth
 
 
@@ -12,7 +13,7 @@ def test_health_needs_no_auth_and_reveals_no_secrets(make_client):
     r = c.get("/health")
     assert r.status_code == 200
     body = r.json()
-    assert body["status"] == "ok" and body["version"] == "1.0.0" and body["prompt_version"] == "policy-qa-v1"
+    assert body["status"] == "ok" and body["version"] == APP_VERSION and body["prompt_version"] == "policy-qa-v1"
     assert body["knowledge_base"] == {"ready": True, "chunks": 22, "retrieval": "hybrid (dense + BM25, RRF)"}
     assert body["providers"][0]["circuit_state"] == "CLOSED"
     assert KEY not in r.text and "api_key" not in r.text.lower()

@@ -150,7 +150,8 @@ def test_secrets_never_appear_in_settings_repr_or_public_summary():
 
 # ------------------------------------------------------------------------------------------- logging hygiene
 def test_redaction_masks_key_shaped_strings():
-    t = redact(f"key {SECRET} bearer Bearer abcdefghijklmnop x-api-key: {KEY} AIza{'A' * 30}")
+    t = redact(f"key {SECRET} bearer Bearer abcdefghijklmnop x-api-key: {KEY} AIza{'A' * 30} AQ.{'B' * 30}")
+    assert "B" * 30 not in t  # newer Google key format
     assert SECRET not in t and KEY not in t and "abcdefghijklmnop" not in t and "AIza" + "A" * 30 not in t
 
 
@@ -180,3 +181,12 @@ def test_metrics_render_prometheus_text():
     text = m.render()
     assert "# TYPE llm_calls_total counter" in text and 'llm_calls_total{outcome="ok",provider="groq"} 1' in text
     assert 'http_request_duration_seconds_bucket{endpoint="/ask",le="0.5"} 1' in text and "_count" in text
+
+
+def test_prompt_version_is_switched_and_rolled_back_by_one_variable(make_client):
+    hashes = {}
+    for version in ("policy-qa-v1", "policy-qa-v2-candidate", "policy-qa-v1"):
+        b = make_client(PROMPT_VERSION=version).get("/health").json()
+        assert b["prompt_version"] == version
+        assert hashes.setdefault(version, b["prompt_hash"]) == b["prompt_hash"]
+    assert len(set(hashes.values())) == 2

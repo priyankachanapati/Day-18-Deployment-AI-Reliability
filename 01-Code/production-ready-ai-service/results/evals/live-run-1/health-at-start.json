@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "version": "1.0.0",
+  "prompt_version": "policy-qa-v1",
+  "prompt_hash": "ba836e8bc516",
+  "uptime_s": 49.1,
+  "knowledge_base": {
+    "ready": true,
+    "chunks": 22,
+    "retrieval": "hybrid (dense + BM25, RRF)"
+  },
+  "providers": [
+    {
+      "name": "groq",
+      "model": "openai/gpt-oss-120b",
+      "configured": true,
+      "circuit_state": "CLOSED"
+    },
+    {
+      "name": "gemini",
+      "model": "gemini-2.5-flash",
+      "configured": true,
+      "circuit_state": "CLOSED"
+    }
+  ]
+}

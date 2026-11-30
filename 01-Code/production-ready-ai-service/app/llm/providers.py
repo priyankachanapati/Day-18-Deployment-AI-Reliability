@@ -69,7 +69,7 @@ def parse_retry_after(value: str | None, now: float | None = None) -> float | No
 
 def _short(text: str, n: int = 160) -> str:
     text = re.sub(r"\s+", " ", text or "")
-    text = re.sub(r"(gsk_|AIza|sk-)[A-Za-z0-9_\-]{8,}", "<redacted>", text)  # never echo a key back
+    text = re.sub(r"(gsk_|AIza|AQ\.|sk-)[A-Za-z0-9_\-]{8,}", "<redacted>", text)  # never echo a key back
     text = re.sub(r"org_[A-Za-z0-9]{6,}", "org_<redacted>", text)
     return text[:n]
 
