@@ -1,0 +1,7 @@
+ Container production-ai-service-api-1 Recreate 
+ Container production-ai-service-api-1 Recreated 
+ Container production-ai-service-api-1 Starting 
+ Container production-ai-service-api-1 Started 
+NAME                          IMAGE                         STATUS                    PORTS
+production-ai-service-api-1   production-ai-service:1.0.1   Up 15 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+health=healthy user=app readonly=true capdrop=[ALL]

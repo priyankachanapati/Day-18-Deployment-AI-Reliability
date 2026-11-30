@@ -1,29 +1,18 @@
-main f347d19 success https://github.com/priyankachanapati/Day-18-Deployment-AI-Reliability/actions/runs/46367740494
-success  Lint, tests, reliability tests, evaluation gate (no API key)
-     success  Set up job
-     success  Run actions/checkout@v4
-     success  Run astral-sh/setup-uv@v6
-     success  Install locked dependencies (uv sync --frozen)
-     success  Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
-     success  Lint (ruff check + format check)
-     success  Vendored code is byte-identical to the earlier days' commits
-     success  Unit + integration tests (API, auth, config, providers with mocked HTTP, observability)
-     success  Reliability + streaming tests (429/500, backoff, jitter, fallback, circuit breaker, timeouts, rate limit, chaos)
-     success  Evaluation suite (30 RAG questions + 16 reliability/security/streaming scenarios, scripted providers)
-     success  Evaluation gate (thresholds; frozen live run re-scored)
-     success  Upload test and evaluation reports
-     success  Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
-     success  Post Run astral-sh/setup-uv@v6
-     success  Post Run actions/checkout@v4
-     success  Complete job
-success  Docker image build + container smoke test
-     success  Set up job
-     success  Run actions/checkout@v4
-     success  Run docker/setup-buildx-action@v3
-     success  Build image
-     success  Container smoke test (health, auth, /ask, streaming, 422, 429, non-root, read-only, no secrets in logs)
-     success  Compose file is valid
-     success  Post Build image
-     success  Post Run docker/setup-buildx-action@v3
-     success  Post Run actions/checkout@v4
-     success  Complete job
+main f347d19 -> success
+https://github.com/priyankachanapati/Day-18-Deployment-AI-Reliability/actions/runs/46367740494
+[success] Lint, tests, reliability tests, evaluation gate (no API key)
+    success  Run astral-sh/setup-uv@v6
+    success  Install locked dependencies (uv sync --frozen)
+    success  Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
+    success  Lint (ruff check + format check)
+    success  Vendored code is byte-identical to the earlier days' commits
+    success  Unit + integration tests (API, auth, config, providers with mocked HTTP, observability)
+    success  Reliability + streaming tests (429/500, backoff, jitter, fallback, circuit breaker, timeouts, rate limit, chaos)
+    success  Evaluation suite (30 RAG questions + 16 reliability/security/streaming scenarios, scripted providers)
+    success  Evaluation gate (thresholds; frozen live run re-scored)
+    success  Upload test and evaluation reports
+[success] Docker image build + container smoke test
+    success  Run docker/setup-buildx-action@v3
+    success  Build image
+    success  Container smoke test (health, auth, /ask, streaming, 422, 429, non-root, read-only, no secrets in logs)
+    success  Compose file is valid

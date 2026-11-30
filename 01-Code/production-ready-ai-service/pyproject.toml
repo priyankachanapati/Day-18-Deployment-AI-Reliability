@@ -1,6 +1,6 @@
 [project]
 name = "production-ready-ai-service"
-version = "1.0.1"
+version = "1.0.2"
 description = "Day 18 (AI10 Deployment & AI Reliability Engineering): the Day 12/13 policy RAG assistant as a hardened FastAPI service"
 requires-python = ">=3.12,<3.13"
 dependencies = [

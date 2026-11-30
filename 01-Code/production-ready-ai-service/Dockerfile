@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Production image for the policy assistant API. No secrets are baked in: all configuration arrives as environment
-# variables at run time (docker run --env-file / compose env_file). Build: docker build -t production-ai-service:1.0.1 .
+# variables at run time (docker run --env-file / compose env_file). Build: docker build -t production-ai-service:1.0.2 .
 
 # ---------- build stage: resolve the locked environment with uv ----------
 FROM python:3.12-slim AS build
@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-ins
 
 # ---------- runtime stage ----------
 FROM python:3.12-slim AS runtime
-LABEL org.opencontainers.image.title="production-ai-service" org.opencontainers.image.version="1.0.1"
+LABEL org.opencontainers.image.title="production-ai-service" org.opencontainers.image.version="1.0.2"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/app/.venv/bin:$PATH APP_ENV=production HOME=/home/app
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app --create-home --home-dir /home/app app
 WORKDIR /app

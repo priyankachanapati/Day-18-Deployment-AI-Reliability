@@ -1,0 +1,56 @@
+HTTP 200  {"x-ratelimit-remaining": "4", "x-request-id": "10c089e09f6f441bac5420dbae20535a"}
+{
+  "request_id": "10c089e09f6f441bac5420dbae20535a",
+  "answer": "Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.",
+  "status": "rejected_invalid_citations",
+  "citations": [],
+  "sources": [
+    {
+      "chunk_id": "HR-002-CH02",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "3. Number of Work-From-Home Days; 4. Requesting Work-From-Home Days",
+      "similarity": 0.648
+    },
+    {
+      "chunk_id": "HR-002-CH03",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "5. Core Working Hours; 6. Home Workspace and Security",
+      "similarity": 0.5483
+    },
+    {
+      "chunk_id": "HR-002-CH01",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "Introduction; 1. Purpose and Scope; 2. Eligibility",
+      "similarity": 0.336
+    },
+    {
+      "chunk_id": "HR-002-CH04",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "7. Internet Allowance; 8. Working From Another Country; 9. Contact",
+      "similarity": 0.4566
+    }
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "policy-qa-v1",
+  "usage": {
+    "prompt_tokens": 1136,
+    "completion_tokens": 165,
+    "total_tokens": 1301
+  },
+  "estimated_cost_usd": 0.0002694,
+  "reliability": {
+    "attempts": 1,
+    "retries": 0,
+    "fallback_used": false,
+    "fallback_path": [
+      "groq"
+    ]
+  },
+  "latency_ms": 1010.0
+}
+(client round trip 1014 ms)

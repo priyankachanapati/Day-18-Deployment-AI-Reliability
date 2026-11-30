@@ -1,0 +1,17 @@
+HTTP 401  {"www-authenticate": "ApiKey", "x-request-id": "1c6daa9df8f84aedbddbd4eea12b1aca"}
+{
+  "request_id": "1c6daa9df8f84aedbddbd4eea12b1aca",
+  "error": {
+    "code": "missing_api_key",
+    "message": "Missing API key: send it in the X-API-Key header."
+  }
+}
+HTTP 401  {"www-authenticate": "ApiKey", "x-request-id": "4254a757ef494b3d87b3dab86d5324d8"}
+{
+  "request_id": "4254a757ef494b3d87b3dab86d5324d8",
+  "error": {
+    "code": "invalid_api_key",
+    "message": "Invalid API key."
+  }
+}
+(client round trip 4 ms)

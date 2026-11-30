@@ -2,7 +2,7 @@
 
 FastAPI service around the existing Day 12/13 policy RAG assistant (hybrid retrieval, cited answers), hardened for
 operation: API keys, rate limits, timeouts, retries, provider fallback, circuit breakers, graceful degradation, SSE
-streaming, structured logs, metrics, traces, Docker, CI quality gates. Release **1.0.1**. Deployment verified **locally**
+streaming, structured logs, metrics, traces, Docker, CI quality gates. Release **1.0.2**. Deployment verified **locally**
 (Docker Compose on Colima); there is no cloud deployment.
 
 ## Quick start (clean clone)
@@ -11,7 +11,7 @@ streaming, structured logs, metrics, traces, Docker, CI quality gates. Release *
 git clone https://github.com/priyankachanapati/Day-18-Deployment-AI-Reliability.git
 cd Day-18-Deployment-AI-Reliability/01-Code/production-ready-ai-service
 bash scripts/setup_env.sh                 # hidden key entry, generates client keys -> .env (git-ignored)
-docker compose up -d --build              # image production-ai-service:1.0.1 on http://localhost:8000
+docker compose up -d --build              # image production-ai-service:1.0.2 on http://localhost:8000
 curl localhost:8000/health
 ```
 
@@ -52,6 +52,10 @@ until `done.status == "answered"`.
 timeout kept its slot (provider refused forever); one useless backoff after the breaker opened; newer Google keys (`AQ.`) were
 not covered by log redaction. Regression tests fail on 1.0.0 and pass on 1.0.1.
 
+**Release 1.0.2** fixed correct answers being withheld: gpt-oss-120b sometimes writes citations in full-width brackets `【...】`, which the reused Day 12 parser
+does not accept. The service normalises the bracket shape only; chunk ids are still checked. Same question, 8 calls: 3/8 answered before (1.0.1), 8/8 after. The
+live evaluation had not shown this (citation validity 1.0 on 30 questions). Streamed tokens still show the model's original brackets.
+
 ## Configuration
 
 All variables are in `.env.example`; they are validated at startup and an invalid value stops the service with a clear list of
@@ -63,11 +67,11 @@ problems. Optional non-secret overrides (prompt/model/provider order) go in `rel
 ```bash
 uv sync --frozen --python 3.12
 uv run ruff check . && uv run ruff format --check app tests evals
-uv run pytest -q                                                   # 59 functions = 79 test cases
+uv run pytest -q                                                   # 60 functions = 81 test cases
 uv run python -m evals.run_evals --mode deterministic --out results/ci/evals
 uv run python -m evals.gate --deterministic results/ci/evals --live results/evals/live-run-1
 uv run python scripts/activity3_reliability_demo.py                # simulated failures, fake clock
-bash scripts/container_smoke.sh production-ai-service:1.0.1        # 13 container checks, mock provider
+bash scripts/container_smoke.sh production-ai-service:1.0.2        # 13 container checks, mock provider
 ```
 
 **Thresholds** (`evals/thresholds.json`, SHA-256 pre-registered before the live run): retrieval hit@4 >= 0.90, citation

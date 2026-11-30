@@ -1,0 +1,61 @@
+HTTP 200  {"x-ratelimit-remaining": "4", "x-request-id": "4b3124104a2b4f6987be465bb53b253e"}
+{
+  "request_id": "4b3124104a2b4f6987be465bb53b253e",
+  "answer": "Full-time employees receive 20 days of paid annual leave per calendar year. [Source: HR-001, Chunk: HR-001-CH01]",
+  "status": "answered",
+  "citations": [
+    {
+      "policy_id": "HR-001",
+      "chunk_id": "HR-001-CH01"
+    }
+  ],
+  "sources": [
+    {
+      "chunk_id": "HR-001-CH02",
+      "policy_id": "HR-001",
+      "title": "Employee Leave Policy",
+      "section": "2. Annual Leave; 3. Carry-Forward of Annual Leave",
+      "similarity": 0.7119
+    },
+    {
+      "chunk_id": "HR-001-CH01",
+      "policy_id": "HR-001",
+      "title": "Employee Leave Policy",
+      "section": "Introduction; 1. Purpose and Scope; 2. Annual Leave",
+      "similarity": 0.6
+    },
+    {
+      "chunk_id": "HR-001-CH03",
+      "policy_id": "HR-001",
+      "title": "Employee Leave Policy",
+      "section": "4. Sick Leave; 5. Parental Leave",
+      "similarity": 0.5961
+    },
+    {
+      "chunk_id": "HR-001-CH05",
+      "policy_id": "HR-001",
+      "title": "Employee Leave Policy",
+      "section": "8. Contact",
+      "similarity": 0.6077
+    }
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "policy-qa-v1",
+  "usage": {
+    "prompt_tokens": 1051,
+    "completion_tokens": 58,
+    "total_tokens": 1109
+  },
+  "estimated_cost_usd": 0.00019245,
+  "reliability": {
+    "attempts": 1,
+    "retries": 0,
+    "fallback_used": false,
+    "fallback_path": [
+      "groq"
+    ]
+  },
+  "latency_ms": 740.6
+}
+(client round trip 746 ms)

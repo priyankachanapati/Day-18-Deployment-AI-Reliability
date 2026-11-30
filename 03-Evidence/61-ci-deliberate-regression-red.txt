@@ -1,24 +1,17 @@
-demo/ci-regression-citation-check d7dd9d8 failure https://github.com/priyankachanapati/Day-18-Deployment-AI-Reliability/actions/runs/46367457268
-failure  Lint, tests, reliability tests, evaluation gate (no API key)
-     success  Set up job
-     success  Run actions/checkout@v4
-     success  Run astral-sh/setup-uv@v6
-     success  Install locked dependencies (uv sync --frozen)
-     success  Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
-     success  Lint (ruff check + format check)
-     success  Vendored code is byte-identical to the earlier days' commits
-     failure  Unit + integration tests (API, auth, config, providers with mocked HTTP, observability)
-     skipped  Reliability + streaming tests (429/500, backoff, jitter, fallback, circuit breaker, timeouts, rate limit, chaos)
-     success  Evaluation suite (30 RAG questions + 16 reliability/security/streaming scenarios, scripted providers)
-     failure  Evaluation gate (thresholds; frozen live run re-scored)
-     success  Upload test and evaluation reports
-     skipped  Post Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
-     skipped  Post Run astral-sh/setup-uv@v6
-     success  Post Run actions/checkout@v4
-     success  Complete job
-skipped  Docker image build + container smoke test
+demo/ci-regression-citation-check d7dd9d8 -> failure
+https://github.com/priyankachanapati/Day-18-Deployment-AI-Reliability/actions/runs/46367457268
+[failure] Lint, tests, reliability tests, evaluation gate (no API key)
+    success  Run astral-sh/setup-uv@v6
+    success  Install locked dependencies (uv sync --frozen)
+    success  Cache the local embedding model (all-MiniLM-L6-v2, ONNX)
+    success  Lint (ruff check + format check)
+    success  Vendored code is byte-identical to the earlier days' commits
+    failure  Unit + integration tests (API, auth, config, providers with mocked HTTP, observability)
+    skipped  Reliability + streaming tests (429/500, backoff, jitter, fallback, circuit breaker, timeouts, rate limit, chaos)
+    success  Evaluation suite (30 RAG questions + 16 reliability/security/streaming scenarios, scripted providers)
+    failure  Evaluation gate (thresholds; frozen live run re-scored)
+    success  Upload test and evaluation reports
+[skipped] Docker image build + container smoke test
 FAILED tests/test_api.py::test_answer_with_invalid_citation_is_withheld
-##[error]Process completed with exit code 1.
 ## Evaluation gate: **FAIL** (13/14 checks)
 ##[error]deterministic / scenario pass rate = 0.9375 (threshold >= 1.0 (failed: SEC-04))
-##[error]Process completed with exit code 1.

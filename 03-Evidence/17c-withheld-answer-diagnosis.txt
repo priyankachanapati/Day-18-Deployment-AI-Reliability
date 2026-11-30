@@ -1,0 +1,20 @@
+HTTP 200  content-type: text/event-stream; charset=utf-8  x-request-id: 2e923cbb4059414bb95ab6062e8575d2
+[meta] provider=groq model=openai/gpt-oss-120b prompt=policy-qa-v1 sources=['HR-002-CH02', 'HR-002-CH03', 'HR-002-CH01', 'HR-002-CH04']
+You may work from home on Fridays if your request is approved, and eligible employees may work from home for up to 2 days per week【Source: HR-002, Chunk: HR-002-CH02】. Requests for any work‑from‑home day, including Friday, must be submitted in the HR Portal by 17:00 on the Friday of the preceding week【Source: HR-002, Chunk: HR-002-CH02】.
+[done] {"status": "rejected_invalid_citations", "citations": [], "invalid_citations": [], "usage": {"prompt_tokens": 1136, "completion_tokens": 165, "total_tokens": 1301}, "estimated_cost_usd": 0.0002694, "latency_ms": 782.8}
+(time to first token 582 ms, total 789 ms)
+HTTP 200  content-type: text/event-stream; charset=utf-8  x-request-id: cb91fd95f2c0449183d289ddcc3d1c07
+[meta] provider=groq model=openai/gpt-oss-120b prompt=policy-qa-v1 sources=['HR-002-CH02', 'HR-002-CH03', 'HR-002-CH01', 'HR-002-CH04']
+You may work from home on Fridays if your request is approved, and eligible employees may work from home for up to 2 days per week【Source: HR-002, Chunk: HR-002-CH02】. Requests for any work‑from‑home day, including Friday, must be submitted in the HR Portal by 17:00 on the Friday of the preceding week【Source: HR-002, Chunk: HR-002-CH02】.
+[done] {"status": "rejected_invalid_citations", "citations": [], "invalid_citations": [], "usage": {"prompt_tokens": 1136, "completion_tokens": 165, "total_tokens": 1301}, "estimated_cost_usd": 0.0002694, "latency_ms": 1210.3}
+(time to first token 1007 ms, total 1215 ms)
+HTTP 200  content-type: text/event-stream; charset=utf-8  x-request-id: 0a74a2fb97d7404c94a93d24ee1eaf77
+[meta] provider=groq model=openai/gpt-oss-120b prompt=policy-qa-v1 sources=['HR-002-CH02', 'HR-002-CH03', 'HR-002-CH01', 'HR-002-CH04']
+You may work from home on Fridays if your request is approved, and eligible employees may work from home for up to 2 days per week【Source: HR-002, Chunk: HR-002-CH02】. Requests for any work‑from‑home day, including Friday, must be submitted in the HR Portal by 17:00 on the Friday of the preceding week【Source: HR-002, Chunk: HR-002-CH02】.
+[done] {"status": "rejected_invalid_citations", "citations": [], "invalid_citations": [], "usage": {"prompt_tokens": 1136, "completion_tokens": 165, "total_tokens": 1301}, "estimated_cost_usd": 0.0002694, "latency_ms": 787.2}
+(time to first token 589 ms, total 794 ms)
+HTTP 200  content-type: text/event-stream; charset=utf-8  x-request-id: 02763cb09b694115b12e37cb0051aecf
+[meta] provider=groq model=openai/gpt-oss-120b prompt=policy-qa-v1 sources=['HR-002-CH02', 'HR-002-CH03', 'HR-002-CH01', 'HR-002-CH04']
+Yes, you may work from home on Fridays, but you can work from home for no more than 2 days per week, and you must submit the request in the HR Portal by 17:00 on the Friday of the preceding week. [Source: HR-002, Chunk: HR-002-CH02]
+[done] {"status": "answered", "citations": [{"policy_id": "HR-002", "chunk_id": "HR-002-CH02"}], "invalid_citations": [], "usage": {"prompt_tokens": 1136, "completion_tokens": 134, "total_tokens": 1270}, "estimated_cost_usd": 0.0002508, "latency_ms": 732.3}
+(time to first token 601 ms, total 737 ms)

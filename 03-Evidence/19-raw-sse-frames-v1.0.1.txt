@@ -1,0 +1,36 @@
+event: token
+data: {"text": "004"}
+
+event: token
+data: {"text": ","}
+
+event: token
+data: {"text": " Chunk"}
+
+event: token
+data: {"text": ":"}
+
+event: token
+data: {"text": " HR"}
+
+event: token
+data: {"text": "-"}
+
+event: token
+data: {"text": "004"}
+
+event: token
+data: {"text": "-"}
+
+event: token
+data: {"text": "CH"}
+
+event: token
+data: {"text": "03"}
+
+event: token
+data: {"text": "]"}
+
+event: done
+data: {"status": "answered", "citations": [{"policy_id": "HR-004", "chunk_id": "HR-004-CH03"}], "invalid_citat
+

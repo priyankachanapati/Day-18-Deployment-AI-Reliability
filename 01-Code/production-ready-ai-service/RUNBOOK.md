@@ -44,18 +44,21 @@ measurements so far are 30 live questions and local drills (see README).
 7. **Unexpected cost increase** - check tokens per request (`llm_tokens_total`), prompt version (`/health`), clients by `client_id` in `answer` logs; roll back
    the last prompt/model change (5.3 / 5.4); lower that client's access by removing its key.
 
+8. **Many withheld answers** (`status: rejected_invalid_citations` in `answer` logs) - reproduce with `/ask/stream` and read the tokens; check for a new citation format from the model
+   (the cause of release 1.0.2) or a prompt/model change; roll that back (5.3 / 5.4).
+
 Every incident: note time, `request_id`s, versions from `/health`, actions; write a short post-incident note.
 
 ## 5. Rollback (exercised by `scripts/rollback_drill.sh`, evidence 43)
 1. **Application**: `git checkout <known-good commit or tag>`, then `docker compose up -d --build`. Prefer 5.2 when the image still exists.
-2. **Docker image**: `IMAGE=production-ai-service:1.0.0 docker compose up -d --no-build`. Keep the last two images; never re-tag a released version.
+2. **Docker image**: `IMAGE=production-ai-service:1.0.1 docker compose up -d --no-build`. Keep the last two images; never re-tag a released version.
 3. **Prompt**: prompts are versioned in `app/prompts.py`. Put `PROMPT_VERSION=policy-qa-v1` in `release.env`, `docker compose up -d`. `policy-qa-v2-candidate` is not
    evaluated and exists only for this procedure.
 4. **Model / provider**: `GROQ_MODEL=`, `GEMINI_MODEL=`, `LLM_PROVIDERS=gemini,groq` in `release.env`, `docker compose up -d`.
 5. **Verify recovery**: `/health` shows the expected version, prompt hash (`policy-qa-v1` = `ba836e8bc516`) and models; one authenticated `/ask` is `answered`; breakers CLOSED;
    error rate back to normal for 10 min. Then re-run the evaluation gate before rolling forward again.
 
-Known-good set: image 1.0.1 (1.0.0 has a half-open defect: use it only for short rollbacks), prompt `policy-qa-v1`, Groq `openai/gpt-oss-120b`, Gemini `gemini-2.5-flash`.
+Known-good set: image 1.0.2 (1.0.1 withholds some correct answers, 1.0.0 also has a half-open defect: use them only for short rollbacks), prompt `policy-qa-v1`, Groq `openai/gpt-oss-120b`, Gemini `gemini-2.5-flash`.
 
 ## 6. Security
 - **Secrets**: only in `.env` (mode 600, git- and docker-ignored). Never put a key on a command line that is echoed or captured. Rotation: replace the value in `.env`,

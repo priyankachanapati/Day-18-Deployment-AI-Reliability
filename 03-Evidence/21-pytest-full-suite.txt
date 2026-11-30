@@ -1,7 +1,16 @@
-============================== 79 passed in 4.17s ==============================
-tests/test_api.py 16 test cases
-tests/test_streaming.py 8 test cases
-tests/test_reliability.py 30 test cases
-tests/test_providers_config_observability.py 25 test cases
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/vamsi/Documents/AI-Engineering-Training/Day-18/01-Code/production-ready-ai-service
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 81 items
+
+tests/test_api.py ..................                                     [ 22%]
+tests/test_providers_config_observability.py .........................   [ 53%]
+tests/test_reliability.py ..............................                 [ 90%]
+tests/test_streaming.py ........                                         [100%]
+
+============================== 81 passed in 4.39s ==============================
 All checks passed!
 23 files already formatted

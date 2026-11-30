@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Container smoke test (no real API key): runs the image with the deterministic mock provider and checks the
-# deployment contract end to end. Used locally and in CI.   bash scripts/container_smoke.sh production-ai-service:1.0.1
+# deployment contract end to end. Used locally and in CI.   bash scripts/container_smoke.sh production-ai-service:1.0.2
 set -u
-IMAGE="${1:-production-ai-service:1.0.1}"; PORT="${PORT:-8010}"; NAME="smoke-$$"
+IMAGE="${1:-production-ai-service:1.0.2}"; PORT="${PORT:-8010}"; NAME="smoke-$$"
 KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
 ENVF=$(mktemp); printf "APP_ENV=ci\nLLM_PROVIDERS=mock\nSERVICE_API_KEYS=smoke:%s\nRATE_LIMIT_PER_MINUTE=60\nRATE_LIMIT_BURST=3\n" "$KEY" > "$ENVF"
 fails=0

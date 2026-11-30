@@ -15,7 +15,7 @@ Colima as Docker runtime; new private repository; fallback provider Google Gemin
 ## 4. Task checklist
 - [x] Service, reliability controls, streaming, configuration, authentication
 - [x] Docker, Compose, clean-clone check (local deployment; no cloud deployment)
-- [x] Tests (59 functions = 79 cases), evaluations, CI green on main and red on a deliberate regression
+- [x] Tests (60 functions = 81 cases), evaluations, CI green on main and red on a deliberate regression
 - [x] Observability, runbook, rollback drill
 - [x] Learning activities 1–4 outputs (videos: learner)
 - [x] Evidence, GitHub, Google Doc

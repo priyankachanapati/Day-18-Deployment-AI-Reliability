@@ -10,8 +10,8 @@ Video: https://www.youtube.com/watch?v=pg19Z8LL06w (21:36–32:02 and 49:09–1:
 | Practical output | Where | Evidence |
 |---|---|---|
 | Dockerfile: `python:3.12-slim`, `uv sync`, Uvicorn CMD, non-root, HEALTHCHECK | `Dockerfile` | 10 |
-| Env configuration, port mapping, hardening | `compose.yaml` | 11 |
-| `/health` and `/ask` in the container | – | 12, 13, 20 |
-| Clean clone → Compose | `scripts/clean_clone_check.sh` | 20, 22 |
+| Env configuration, port mapping, hardening | `compose.yaml` | 11, 23 |
+| `/health` and `/ask` in the container | – | 24, 26, 28 |
+| Clean clone → Compose | `scripts/clean_clone_check.sh` | 20, 22, 28 |
 
 **Exercise for the learner:** change one line in `app/`, rebuild, and list which layers say CACHED.

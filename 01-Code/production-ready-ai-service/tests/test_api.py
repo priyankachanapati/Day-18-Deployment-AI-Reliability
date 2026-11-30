@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from app.config import APP_VERSION
+from app.llm.providers import LLMResult, Usage
 from tests.conftest import KEY, Q, ScriptedProvider, auth
 
 
@@ -124,3 +125,20 @@ def test_unexpected_errors_return_500_without_internals(make_client, monkeypatch
     r = c.post("/ask", json={"question": Q}, headers=auth())
     assert r.status_code == 500 and r.json()["error"]["code"] == "internal_error"
     assert "secret internal detail" not in r.text and "Traceback" not in r.text and r.json()["request_id"]
+
+
+@pytest.mark.parametrize(
+    "chunk,status",
+    [("HR-001-CH01", "answered"), ("XX-999-CH01", "rejected_invalid_citations")],
+)
+def test_fullwidth_citation_brackets_are_accepted_but_ids_are_still_checked(make_client, chunk, status):
+    """1.0.1 withheld correct answers whose citations used the model's full-width brackets."""
+    provider = ScriptedProvider("primary")
+
+    async def complete(messages):
+        return LLMResult(f"Employees get 20 days【Source: {chunk[:6]}, Chunk: {chunk}】.", "primary", "m", Usage(10, 5))
+
+    provider.complete = complete
+    c = make_client([provider])
+    b = c.post("/ask", json={"question": Q}, headers=auth()).json()
+    assert b["status"] == status

@@ -1,0 +1,8 @@
+1 answered 134 Yes, you may work from home on Fridays, but you can work from home for no more than 2 days per week, and you must submit the request in the HR Portal by 17:00 on the Friday of the preceding week. [Source: HR-002, Chunk: HR-002-CH0
+2 answered 134 Yes, you may work from home on Fridays, but you can work from home for no more than 2 days per week, and you must submit the request in the HR Portal by 17:00 on the Friday of the preceding week. [Source: HR-002, Chunk: HR-002-CH0
+3 answered 134 Yes, you may work from home on Fridays, but you can work from home for no more than 2 days per week, and you must submit the request in the HR Portal by 17:00 on the Friday of the preceding week. [Source: HR-002, Chunk: HR-002-CH0
+4 rejected_invalid_citations 165 Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.
+5 rejected_invalid_citations 166 Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.
+6 rejected_invalid_citations 165 Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.
+7 rejected_invalid_citations 165 Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.
+8 rejected_invalid_citations 166 Answer withheld: the generated answer failed citation validation (missing, invalid or malformed citations), so it cannot be shown as a grounded answer.

@@ -84,7 +84,7 @@ class RagAssistant:
 
     @staticmethod
     def finalise(raw: str, retrieval: V2Retrieval) -> Finalised:
-        text = normalise_llm_text(raw)
+        text = normalise_llm_text(raw).translate(FULLWIDTH_BRACKETS)
         if is_refusal(text):
             return Finalised(REFUSAL_MESSAGE, "refused", [], [])
         report = validate_citations(text, retrieval.context)
@@ -94,6 +94,10 @@ class RagAssistant:
             return Finalised(WITHHELD, "rejected_invalid_citations", cites, bad)
         return Finalised(text, "answered", cites, bad)
 
+
+# gpt-oss sometimes writes citations as 【Source: ..., Chunk: ...】. Only the bracket shape is normalised: policy and chunk
+# ids are still checked against the retrieved context, so a wrong citation is withheld as before (fixed in 1.0.2).
+FULLWIDTH_BRACKETS = str.maketrans({"【": "[", "】": "]"})
 
 WITHHELD = (
     "Answer withheld: the generated answer failed citation validation (missing, invalid or malformed "
