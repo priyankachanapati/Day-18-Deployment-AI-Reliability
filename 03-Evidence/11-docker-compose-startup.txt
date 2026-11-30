@@ -1,0 +1,9 @@
+ Container production-ai-service-api-1 Recreate 
+ Container production-ai-service-api-1 Recreated 
+ Container production-ai-service-api-1 Starting 
+ Container production-ai-service-api-1 Started 
+NAME                          IMAGE                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+production-ai-service-api-1   production-ai-service:1.0.0   "uvicorn app.main:ap…"   api       16 seconds ago   Up 15 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+
+health=healthy user=app readonly=true capdrop=[ALL] image=production-ai-service:1.0.0
+api-1  | {"ts": "2026-11-29T15:15:44.376Z", "level": "INFO", "logger": "app", "msg": "startup", "request_id": "-", "event": "startup", "version": "1.0.0", "config": {"app_env": "production", "providers": [{"name": "groq", "model":

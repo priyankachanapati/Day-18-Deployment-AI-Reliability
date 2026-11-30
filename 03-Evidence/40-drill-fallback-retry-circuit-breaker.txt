@@ -1,0 +1,36 @@
+== drill: primary provider (Groq) returns HTTP 503 (CHAOS=groq:503); secondary = real Gemini
+-- POST /ask: How many days of annual leave do full-time employees get?
+  HTTP 200  {"x-ratelimit-remaining": "4", "x-request-id": "71cca3b33b69409dbdd8cc67052dfd70"}
+  status: answered | provider: gemini gemini-2.5-flash | reliability: {'attempts': 4, 'retries': 2, 'fallback_used': True, 'fallback_path': ['groq', 'gemini']}
+  answer: Full-time employees receive 20 days of paid annual leave per calendar year [Source: HR-001, Chunk: HR-001-CH01].
+-- POST /ask: How long is the probation period for new employees?
+  HTTP 200  {"x-ratelimit-remaining": "3", "x-request-id": "539ed2b7b79e494a9e1606deaaaf331f"}
+  status: answered | provider: gemini gemini-2.5-flash | reliability: {'attempts': 3, 'retries': 2, 'fallback_used': True, 'fallback_path': ['groq', 'gemini']}
+  answer: The probation period for new employees is 6 months [Source: HR-004, Chunk: HR-004-CH03].
+-- POST /ask: How often must passwords be changed?
+  HTTP 200  {"x-ratelimit-remaining": "3", "x-request-id": "2a39a109fb8043fa871a70c7c34f06a9"}
+  status: answered | provider: gemini gemini-2.5-flash | reliability: {'attempts': 1, 'retries': 0, 'fallback_used': True, 'fallback_path': ['groq', 'gemini']}
+  answer: Passwords must be changed every 180 days [Source: IT-001, Chunk: IT-001-CH02]. They must also be changed immediately if there is any suspicion that a 
+-- structured log events (this drill)
+  15:20:18.651 llm_retry        provider=groq attempt=1 HTTP 503 -> wait 0.084s (backoff+jitter)
+  15:20:18.746 llm_retry        provider=groq attempt=2 HTTP 503 -> wait 0.023s (backoff+jitter)
+  15:20:18.771 llm_fallback     groq -> gemini (reason server_error)
+  15:20:20.538 answer           provider=gemini model=gemini-2.5-flash retries=2 fallback_used=True
+  15:20:20.666 llm_retry        provider=groq attempt=1 HTTP 503 -> wait 0.283s (backoff+jitter)
+  15:20:20.961 circuit_breaker  groq: CLOSED -> OPEN
+  15:20:20.962 llm_retry        provider=groq attempt=2 HTTP 503 -> wait 0.345s (backoff+jitter)
+  15:20:21.318 llm_fallback     groq -> gemini (reason circuit_open)
+  15:20:23.032 answer           provider=gemini model=gemini-2.5-flash retries=2 fallback_used=True
+  15:20:23.164 llm_fallback     groq -> gemini (reason circuit_open)
+  15:20:25.081 answer           provider=gemini model=gemini-2.5-flash retries=0 fallback_used=True
+-- GET /health providers
+   [{'name': 'groq', 'model': 'openai/gpt-oss-120b', 'configured': True, 'circuit_state': 'OPEN'}, {'name': 'gemini', 'model': 'gemini-2.5-flash', 'configured': True, 'circuit_state': 'CLOSED'}]
+-- GET /metrics (excerpt)
+   llm_calls_total{outcome="circuit_open",provider="groq"} 2
+   llm_calls_total{outcome="ok",provider="gemini"} 3
+   llm_calls_total{outcome="server_error",provider="groq"} 1
+   llm_fallbacks_total{from_provider="groq",reason="circuit_open",to_provider="gemini"} 2
+   llm_fallbacks_total{from_provider="groq",reason="server_error",to_provider="gemini"} 1
+   llm_retries_total{kind="server_error",provider="groq"} 4
+   circuit_breaker_state{provider="gemini"} 0
+   circuit_breaker_state{provider="groq"} 2

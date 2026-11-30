@@ -1,0 +1,5 @@
+HTTP 200  content-type: text/event-stream; charset=utf-8  x-request-id: dfc21b7174e84b8d8447c7ec9a00b9e9
+[meta] provider=groq model=openai/gpt-oss-120b prompt=policy-qa-v1 sources=['HR-001-CH04', 'HR-001-CH03', 'HR-001-CH02', 'HR-001-CH05']
+Employees may take up to 5 working days of paid bereavement leave. [Source: HR-001, Chunk: HR-001-CH04]
+[done] {"status": "answered", "citations": [{"policy_id": "HR-001", "chunk_id": "HR-001-CH04"}], "invalid_citations": [], "usage": {"prompt_tokens": 1080, "completion_tokens": 61, "total_tokens": 1141}, "estimated_cost_usd": 0.0001986, "latency_ms": 641.4}
+(time to first token 585 ms, total 647 ms)

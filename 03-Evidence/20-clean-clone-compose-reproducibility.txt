@@ -1,9 +1,9 @@
-== 1. fresh clone into empty folder /tmp/day18-clean-clone.y5RN
-   commit a0f3b25; .env in clone: absent
+== 1. fresh clone into empty folder /tmp/day18-clean-clone.FslE
+   commit 8c0ae31; .env in clone: absent
 == 2. docker compose build --no-cache (documented command, nothing reused from earlier builds)
- Image production-ai-service:1.0.0 Building 
- Image production-ai-service:1.0.0 Built 
-   build finished in 96s
+ Image production-ai-service:clean-clone-check Building 
+ Image production-ai-service:clean-clone-check Built 
+   build finished in 76s
 == 3. docker compose up -d
    container health: healthy (after ~8s)
 == 4. requests against http://localhost:8002
@@ -11,5 +11,5 @@
    POST /ask -> answered | groq openai/gpt-oss-120b | The probation period for new employees is 6 months. [Source: HR-004, Chunk: HR-004-CH03]
    POST /ask/stream -> 29 token events, last event: event: done
    missing key -> HTTP 401
-== 5. docker compose down (clone and its image removed)
+== 5. on exit: docker compose down, image production-ai-service:clean-clone-check deleted, clone folder deleted
 CLEAN-CLONE CHECK PASSED

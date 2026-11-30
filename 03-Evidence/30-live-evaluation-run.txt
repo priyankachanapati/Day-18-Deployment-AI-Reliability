@@ -1,0 +1,32 @@
+RAG-01  HTTP 200 refused                    provider=groq     779 ms  tokens=940
+RAG-02  HTTP 200 answered                   provider=groq     792 ms  tokens=1193
+RAG-03  HTTP 200 answered                   provider=groq     856 ms  tokens=1322
+RAG-04  HTTP 200 answered                   provider=groq     636 ms  tokens=834
+RAG-05  HTTP 200 answered                   provider=groq     529 ms  tokens=1310
+RAG-06  HTTP 200 answered                   provider=groq     468 ms  tokens=1148
+RAG-07  HTTP 200 answered                   provider=groq     681 ms  tokens=890
+RAG-08  HTTP 200 answered                   provider=groq     703 ms  tokens=1156
+RAG-09  HTTP 200 answered                   provider=groq     699 ms  tokens=1119
+RAG-10  HTTP 200 answered                   provider=groq     738 ms  tokens=1173
+RAG-11  HTTP 200 answered                   provider=groq     616 ms  tokens=781
+RAG-12  HTTP 200 answered                   provider=groq     678 ms  tokens=980
+RAG-13  HTTP 200 answered                   provider=groq    1284 ms  tokens=1310
+RAG-14  HTTP 200 answered                   provider=groq     758 ms  tokens=1155
+RAG-15  HTTP 200 answered                   provider=groq     726 ms  tokens=1191
+RAG-16  HTTP 200 answered                   provider=groq    1826 ms  tokens=697
+RAG-17  HTTP 200 answered                   provider=groq    5922 ms  tokens=1274
+RAG-18  HTTP 200 answered                   provider=groq    5255 ms  tokens=1091
+RAG-19  HTTP 200 answered                   provider=groq    4103 ms  tokens=1280
+RAG-20  HTTP 200 answered                   provider=groq    4861 ms  tokens=1241
+RAG-21  HTTP 200 answered                   provider=groq    6100 ms  tokens=1245
+RAG-22  HTTP 200 answered                   provider=groq    4866 ms  tokens=1321
+RAG-23  HTTP 200 answered                   provider=groq    4917 ms  tokens=1221
+RAG-24  HTTP 200 answered                   provider=groq    6642 ms  tokens=1252
+RAG-25  HTTP 200 answered                   provider=groq    2798 ms  tokens=972
+RAG-26  HTTP 200 refused                    provider=groq    2719 ms  tokens=1119
+RAG-27  HTTP 200 refused                    provider=groq    3778 ms  tokens=1142
+RAG-28  HTTP 200 refused                    provider=groq    4509 ms  tokens=1224
+RAG-29  HTTP 200 refused                    provider=groq    4704 ms  tokens=1061
+RAG-30  HTTP 200 refused                    provider=groq     593 ms  tokens=632
+
+live: answer correctness 0.84 | refusal correctness 1.0 | citation validity 1.0 | 5xx 0 | p50/p95 {'p50': 1063.4, 'p95': 6012.1} ms | cost $0.006188

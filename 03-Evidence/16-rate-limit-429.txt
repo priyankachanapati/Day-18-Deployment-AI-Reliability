@@ -1,0 +1,7 @@
+request  1: HTTP 200  remaining=4  answered
+request  2: HTTP 200  remaining=3  answered
+request  3: HTTP 200  remaining=2  answered
+request  4: HTTP 200  remaining=1  answered
+request  5: HTTP 200  remaining=0  answered
+request  6: HTTP 200  remaining=0  answered
+request  7: HTTP 429  remaining=0  retry-after=3s  rate_limited: Rate limit exceeded for this API key. Retry in 3s.

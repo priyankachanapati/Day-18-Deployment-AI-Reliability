@@ -1,0 +1,123 @@
+event: meta
+data: {"request_id": "e087c3807bc04838ae6d6d721c3ccaf9", "provider": "groq", "model": "openai/gpt-oss-120b", "prompt_version": "policy-qa-v1", "sources": [{"chunk_id": "HR-002-CH04", "policy_id": "HR-
+
+event: token
+data: {"text": "Hybrid"}
+
+event: token
+data: {"text": "‑"}
+
+event: token
+data: {"text": "eligible"}
+
+event: token
+data: {"text": " employees"}
+
+event: token
+data: {"text": " receive"}
+
+event: token
+data: {"text": " a"}
+
+event: token
+data: {"text": " monthly"}
+
+event: token
+data: {"text": " internet"}
+
+event: token
+data: {"text": " allowance"}
+
+event: token
+data: {"text": " of"}
+
+event: token
+data: {"text": " USD"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "40"}
+
+event: token
+data: {"text": ","}
+
+event: token
+data: {"text": " paid"}
+
+event: token
+data: {"text": " automatically"}
+
+event: token
+data: {"text": " through"}
+
+event: token
+data: {"text": " payroll"}
+
+event: token
+data: {"text": " and"}
+
+event: token
+data: {"text": " requiring"}
+
+event: token
+data: {"text": " no"}
+
+event: token
+data: {"text": " receipts"}
+
+event: token
+data: {"text": "."}
+
+event: token
+data: {"text": " ["}
+
+event: token
+data: {"text": "Source"}
+
+event: token
+data: {"text": ":"}
+
+event: token
+data: {"text": " HR"}
+
+event: token
+data: {"text": "-"}
+
+event: token
+data: {"text": "002"}
+
+event: token
+data: {"text": ","}
+
+event: token
+data: {"text": " Chunk"}
+
+event: token
+data: {"text": ":"}
+
+event: token
+data: {"text": " HR"}
+
+event: token
+data: {"text": "-"}
+
+event: token
+data: {"text": "002"}
+
+event: token
+data: {"text": "-"}
+
+event: token
+data: {"text": "CH"}
+
+event: token
+data: {"text": "04"}
+
+event: token
+data: {"text": "]"}
+
+event: done
+data: {"status": "answered", "citations": [{"policy_id": "HR-002", "chunk_id": "HR-002-CH04"}], "invalid_citations": [], "usage": {"prompt_tokens": 1124, "completion_tokens": 64, "total_tokens": 1188}
+

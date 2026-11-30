@@ -1,0 +1,16 @@
+== drill: both providers return HTTP 503 (CHAOS=groq:503,gemini:503)
+-- POST /ask
+  HTTP 503  {"retry-after": "30", "x-request-id": "35528b1f803b406382d8de8bdcee2d07"}
+  error: llm_unavailable - The AI assistant is temporarily unavailable (all language-model providers failed). No answer was generated. The policy sections below matched your question; please retry later.
+  degraded: sources_only ['HR-001-CH03', 'HR-001-CH02', 'HR-001-CH04', 'HR-001-CH01']
+  answer field present: False
+-- structured log events (this drill)
+  15:20:48.054 llm_retry        provider=groq attempt=1 HTTP 503 -> wait 0.145s (backoff+jitter)
+  15:20:48.203 llm_retry        provider=groq attempt=2 HTTP 503 -> wait 0.439s (backoff+jitter)
+  15:20:48.645 llm_fallback     groq -> gemini (reason server_error)
+  15:20:48.645 llm_retry        provider=gemini attempt=1 HTTP 503 -> wait 0.3s (backoff+jitter)
+  15:20:48.949 llm_retry        provider=gemini attempt=2 HTTP 503 -> wait 0.215s (backoff+jitter)
+  15:20:49.173 all_providers_failed category=server_error errors=[{'provider': 'groq', 'kind': 'server_error', 'status': 503}, {'provider': 'gemini', 'kind': 'server_error', 'status': 503}]
+-- GET /metrics (excerpt)
+   degraded_responses_total{category="server_error"} 1
+   http_requests_total{endpoint="/ask",status="503"} 1

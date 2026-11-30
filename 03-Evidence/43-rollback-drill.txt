@@ -1,0 +1,36 @@
+== 0. current release 1.0.1
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+   PASS  version = 1.0.1
+== 1. image rollback -> 1.0.0
+   /health -> ok | version 1.0.0 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.0
+   PASS  version = 1.0.0
+== 2. roll forward -> 1.0.1
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+   PASS  version = 1.0.1
+== 3. prompt change -> policy-qa-v2-candidate
+   /health -> ok | version 1.0.1 | prompt policy-qa-v2-candidate e7af1b3fd1ce | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+   PASS  prompt_version = policy-qa-v2-candidate
+== 4. prompt rollback -> policy-qa-v1
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+   PASS  prompt_version = policy-qa-v1
+== 5. provider rollback: Gemini first, then back
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['gemini-2.5-flash', 'openai/gpt-oss-120b']
+   running image: production-ai-service:1.0.1
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+== 6. bad configuration never goes live: PROMPT_VERSION=v9
+   refused to start (exit code not 0): PROMPT_VERSION 'v9' is not a known prompt version (policy-qa-v1, policy-qa-v2-candidate)
+== 7. recovery check: authenticated /ask
+   /health -> ok | version 1.0.1 | prompt policy-qa-v1 ba836e8bc516 | models ['openai/gpt-oss-120b', 'gemini-2.5-flash']
+   running image: production-ai-service:1.0.1
+   HTTP 200  {"x-ratelimit-remaining": "4", "x-request-id": "90afefcbb50d4515a58499076c3a800e"}
+     "answer": "The probation period for new employees is 6 months. [Source: HR-004, Chunk: HR-004-CH03]",
+     "status": "answered",
+     "provider": "groq",
+     "prompt_version": "policy-qa-v1",
+ROLLBACK DRILL PASSED

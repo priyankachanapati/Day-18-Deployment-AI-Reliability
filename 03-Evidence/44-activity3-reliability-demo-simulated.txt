@@ -1,0 +1,27 @@
+== 1. simulated HTTP 429 with Retry-After: 2, then success
+   retry log: attempt 1 failed with HTTP 429 (rate_limited) -> wait 2.00s
+   result: 'ok' after 2 calls, simulated wait 2.00s (>= Retry-After)
+== 2. exponential backoff with full jitter: wait = random(0, min(max_delay, base * 2^(attempt-1)))
+   attempt 1: cap 0.5s, five clients wait [0.33, 0.17, 0.1, 0.24, 0.25]
+   attempt 2: cap 1.0s, five clients wait [0.48, 0.46, 0.26, 0.25, 0.69]
+   attempt 3: cap 2.0s, five clients wait [0.65, 1.35, 1.57, 1.73, 1.89]
+   attempt 4: cap 4.0s, five clients wait [0.94, 0.95, 2.94, 2.3, 0.81]
+   attempt 5: cap 8.0s, five clients wait [5.42, 6.99, 6.69, 1.73, 2.39]
+== 3. chaos: primary returns HTTP 500 with probability 0.5, 200 requests, secondary healthy
+   200 requests: served {'groq': 34, 'gemini': 166}, failed 0, retries 27, primary calls 72
+== 4. circuit breaker (threshold 3, recovery 30 s)
+   t=  209.8s  request -> server_error; provider calls so far 1
+   t=  209.8s  request -> server_error; provider calls so far 2
+   t=  209.8s  groq: CLOSED -> OPEN
+   t=  209.8s  request -> server_error; provider calls so far 3
+   t=  209.8s  request -> circuit_open; provider calls so far 3
+   t=  209.8s  request -> circuit_open; provider calls so far 3
+   t=  240.8s  groq: OPEN -> HALF_OPEN
+   t=  240.8s  groq: HALF_OPEN -> CLOSED
+   provider recovered: state CLOSED, provider calls 4
+== 5. per-user rate limit (burst 3, 60/min)
+   alice: allowed, remaining 2
+   alice: allowed, remaining 1
+   alice: allowed, remaining 0
+   alice: HTTP 429 rate_limited, Retry-After 1s
+   bob: allowed, remaining 2

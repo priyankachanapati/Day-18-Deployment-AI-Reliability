@@ -1,0 +1,7 @@
+============================== 79 passed in 4.17s ==============================
+tests/test_api.py 16 test cases
+tests/test_streaming.py 8 test cases
+tests/test_reliability.py 30 test cases
+tests/test_providers_config_observability.py 25 test cases
+All checks passed!
+23 files already formatted

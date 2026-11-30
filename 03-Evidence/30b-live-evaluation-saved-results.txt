@@ -1,0 +1,34 @@
+saved run started 2026-11-29T15:16:32+00:00 | SHA-256 manifest: all files unchanged
+RAG-01  HTTP 200 refused   NOT CORRECT  groq    773.2 ms  tokens=940  retries=0
+RAG-02  HTTP 200 answered  correct      groq    778.9 ms  tokens=1193  retries=0
+RAG-03  HTTP 200 answered  correct      groq    849.4 ms  tokens=1322  retries=0
+RAG-04  HTTP 200 answered  correct      groq    629.4 ms  tokens=834  retries=0
+RAG-05  HTTP 200 answered  correct      groq    523.4 ms  tokens=1310  retries=0
+RAG-06  HTTP 200 answered  correct      groq    462.3 ms  tokens=1148  retries=0
+RAG-07  HTTP 200 answered  NOT CORRECT  groq    674.6 ms  tokens=890  retries=0
+RAG-08  HTTP 200 answered  correct      groq    696.6 ms  tokens=1156  retries=0
+RAG-09  HTTP 200 answered  correct      groq    694.5 ms  tokens=1119  retries=0
+RAG-10  HTTP 200 answered  correct      groq    728.4 ms  tokens=1173  retries=0
+RAG-11  HTTP 200 answered  correct      groq    609.4 ms  tokens=781  retries=0
+RAG-12  HTTP 200 answered  NOT CORRECT  groq    673.1 ms  tokens=980  retries=0
+RAG-13  HTTP 200 answered  correct      groq   1277.4 ms  tokens=1310  retries=0
+RAG-14  HTTP 200 answered  correct      groq    754.1 ms  tokens=1155  retries=0
+RAG-15  HTTP 200 answered  correct      groq    721.4 ms  tokens=1191  retries=0
+RAG-16  HTTP 200 answered  correct      groq   1818.9 ms  tokens=697  retries=1
+RAG-17  HTTP 200 answered  correct      groq   5913.4 ms  tokens=1274  retries=1
+RAG-18  HTTP 200 answered  correct      groq   5248.5 ms  tokens=1091  retries=1
+RAG-19  HTTP 200 answered  correct      groq   4098.0 ms  tokens=1280  retries=1
+RAG-20  HTTP 200 answered  NOT CORRECT  groq   4854.1 ms  tokens=1241  retries=1
+RAG-21  HTTP 200 answered  correct      groq   6092.8 ms  tokens=1245  retries=1
+RAG-22  HTTP 200 answered  correct      groq   4861.8 ms  tokens=1321  retries=1
+RAG-23  HTTP 200 answered  correct      groq   4908.6 ms  tokens=1221  retries=1
+RAG-24  HTTP 200 answered  correct      groq   6634.7 ms  tokens=1252  retries=1
+RAG-25  HTTP 200 answered  correct      groq   2790.9 ms  tokens=972  retries=1
+RAG-26  HTTP 200 refused   correct      groq   2714.7 ms  tokens=1119  retries=1
+RAG-27  HTTP 200 refused   correct      groq   3772.7 ms  tokens=1142  retries=1
+RAG-28  HTTP 200 refused   correct      groq   4504.4 ms  tokens=1224  retries=1
+RAG-29  HTTP 200 refused   correct      groq   4698.6 ms  tokens=1061  retries=1
+RAG-30  HTTP 200 refused   correct      groq    586.4 ms  tokens=632  retries=0
+answer correctness 0.84 (25 answerable) | refusal correctness 1.0 (5 unanswerable) | overall 0.8667
+citation validity 1.0 | 5xx 0 | p50/p95 1063.4/6012.1 ms | retries 14 | fallbacks 0
+tokens 33274 | cost $0.006188 ($0.00020625 per request) | failed: RAG-01, RAG-07, RAG-12, RAG-20

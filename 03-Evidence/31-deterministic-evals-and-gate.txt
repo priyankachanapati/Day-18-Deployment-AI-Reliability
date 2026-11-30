@@ -1,0 +1,38 @@
+REL-01  provider_failure  PASS  HTTP 429 then success: retried, answered
+REL-02  retry             PASS  two HTTP 500s then success within 3 attempts
+REL-03  retry             PASS  retry exhaustion on persistent 503 -> fallback, primary called exactly max_attempts
+REL-04  fallback          PASS  primary timeout -> secondary answers, fallback recorded
+REL-05  fallback          PASS  400 bad request is not retried and does not fall back (no loop)
+REL-06  circuit_breaker   PASS  breaker opens after threshold; unhealthy provider no longer called
+REL-07  degradation       PASS  all providers down -> 503, sources only, no generated answer, request id
+REL-08  timeout           PASS  slow provider -> 504 within the request timeout
+SEC-01  auth              PASS  missing API key -> 401
+SEC-02  auth              PASS  invalid API key -> 401 and the model is not called
+SEC-03  rate_limit        PASS  per-client rate limit -> 429 with Retry-After; other client unaffected
+SEC-04  security          PASS  prompt injection in the question cannot remove citations (answer validated)
+SEC-05  security          PASS  oversized / malformed input -> 422, no model call
+SEC-06  security          PASS  health endpoint exposes no secrets
+STR-01  streaming         PASS  stream: meta, several tokens, done with valid citations
+STR-02  streaming         PASS  failure mid-stream -> error event, no provider switch
+
+RAG: hit@4 0.96 | citation validity 1.0 | unanswerable refused by gate 0/5 (rest need a real model: live mode)
+scenarios: 16/16 passed | per category {'auth': '2/2', 'circuit_breaker': '1/1', 'degradation': '1/1', 'fallback': '2/2', 'provider_failure': '1/1', 'rate_limit': '1/1', 'retry': '2/2', 'security': '3/3', 'streaming': '2/2', 'timeout': '1/1'}
+## Evaluation gate: **PASS** (14/14 checks)
+
+| Group | Check | Value | Threshold | Result |
+|---|---|---|---|---|
+| deterministic | RAG questions | 30 | == 30 | pass |
+| deterministic | retrieval hit@4 | 0.96 | >= 0.9 | pass |
+| deterministic | citation validity | 1.0 | >= 1.0 | pass |
+| deterministic | scenarios | 16 | >= 16 | pass |
+| deterministic | scenario pass rate | 1.0 | >= 1.0 | pass |
+| live (frozen) | frozen files unchanged | unchanged | SHA-256 match | pass |
+| live (frozen) | re-scoring reproduces report | identical | identical | pass |
+| live (frozen) | questions | 30 | == 30 | pass |
+| live (frozen) | answer correctness | 0.84 | >= 0.8 | pass |
+| live (frozen) | refusal correctness | 1.0 | >= 0.8 | pass |
+| live (frozen) | citation validity | 1.0 | >= 0.9 | pass |
+| live (frozen) | server errors (5xx) | 0 | <= 0 | pass |
+| live (frozen) | p95 latency (ms) | 6012.1 | <= 15000 | pass |
+| live (frozen) | cost per request (USD) | 0.00020625 | <= 0.002 | pass |
+

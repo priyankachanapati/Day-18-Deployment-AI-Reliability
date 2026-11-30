@@ -1,0 +1,61 @@
+HTTP 200  {"x-ratelimit-remaining": "4", "x-request-id": "2533ad46e72a44aab69896a76d9fecce"}
+{
+  "request_id": "2533ad46e72a44aab69896a76d9fecce",
+  "answer": "Yes, you may include Friday as one of your work‐from‐home days as long as you do not exceed the limit of two days per week and you submit the request in the HR Portal by 17:00 on the Friday of the preceding week [Source: HR-002, Chunk: HR-002-CH02]. The policy allows eligible employees up to two work‐from‐home days each week [Source: HR-002, Chunk: HR-002-CH02].",
+  "status": "answered",
+  "citations": [
+    {
+      "policy_id": "HR-002",
+      "chunk_id": "HR-002-CH02"
+    }
+  ],
+  "sources": [
+    {
+      "chunk_id": "HR-002-CH02",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "3. Number of Work-From-Home Days; 4. Requesting Work-From-Home Days",
+      "similarity": 0.648
+    },
+    {
+      "chunk_id": "HR-002-CH03",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "5. Core Working Hours; 6. Home Workspace and Security",
+      "similarity": 0.5483
+    },
+    {
+      "chunk_id": "HR-002-CH01",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "Introduction; 1. Purpose and Scope; 2. Eligibility",
+      "similarity": 0.336
+    },
+    {
+      "chunk_id": "HR-002-CH04",
+      "policy_id": "HR-002",
+      "title": "Work-From-Home Policy",
+      "section": "7. Internet Allowance; 8. Working From Another Country; 9. Contact",
+      "similarity": 0.4566
+    }
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "policy-qa-v1",
+  "usage": {
+    "prompt_tokens": 1136,
+    "completion_tokens": 194,
+    "total_tokens": 1330
+  },
+  "estimated_cost_usd": 0.0002868,
+  "reliability": {
+    "attempts": 1,
+    "retries": 0,
+    "fallback_used": false,
+    "fallback_path": [
+      "groq"
+    ]
+  },
+  "latency_ms": 984.3
+}
+(client round trip 992 ms)
